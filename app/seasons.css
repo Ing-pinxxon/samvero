@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Temporadas en clave ALPHA (Halloween, Navidad, Black Friday)
+
+   La tienda conserva siempre su estilo (azul, acero, líneas de luz). Cada
+   temporada solo cambia el color de la luz:
+     - Halloween:    ámbar  (--season-light: #F2A541)
+     - Navidad:      cálida (--season-light: #EBD9A8)
+     - Black Friday: eléctrica, sobre negro.
+   [data-season] y [data-campaign] los pone el layout de la tienda por fecha.
+   Toda animación está dentro de prefers-reduced-motion: no-preference.
+   ========================================================================== */
+
+:root {
+  --season-light: #7ab0f0;
+  --season-light-rgb: 122, 176, 240;
+}
+[data-season="halloween"] {
+  --season-light: #f2a541;
+  --season-light-rgb: 242, 165, 65;
+}
+[data-season="navidad"] {
+  --season-light: #ebd9a8;
+  --season-light-rgb: 235, 217, 168;
+}
+[data-campaign="blackfriday"] {
+  --season-light: #b9d5fa;
+  --season-light-rgb: 185, 213, 250;
+}
+
+/* ---------- Portada de temporada ---------- */
+
+.season-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--season-light);
+  box-shadow: 0 0 10px 2px rgba(var(--season-light-rgb), 0.75);
+}
+/* La palabra destacada lleva un halo sutil con la luz de la temporada. */
+.season-word {
+  filter: drop-shadow(0 0 22px rgba(var(--season-light-rgb), 0.35));
+}
+/* Casillas de la cuenta regresiva: borde con la luz de la temporada. */
+[data-season] .season-digit {
+  border-color: rgba(var(--season-light-rgb), 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 18px -6px rgba(var(--season-light-rgb), 0.6);
+}
+
+/* Alumbrado: puntos de luz cálida sobre un hilo fino. */
+.season-light {
+  fill: #fff6dc;
+  filter: drop-shadow(0 0 3px rgba(235, 217, 168, 0.95)) drop-shadow(0 0 8px rgba(235, 217, 168, 0.55));
+}
+
+/* Luna de Halloween: halo ámbar y aro fino. */
+.season-moon {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 50%, rgba(242, 165, 65, 0.28) 0%, rgba(242, 165, 65, 0.1) 38%, transparent 68%);
+}
+.season-moon__ring {
+  position: absolute;
+  inset: 26%;
+  border-radius: 9999px;
+  border: 1px solid rgba(242, 165, 65, 0.55);
+  box-shadow: 0 0 24px rgba(242, 165, 65, 0.35), inset 0 0 24px rgba(242, 165, 65, 0.18);
+}
+
+/* ---------- Detalles en el resto de la tienda ---------- */
+
+/* Tarjetas: un filo de luz de temporada arriba. */
+[data-season] .product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, var(--season-light), transparent);
+  opacity: 0.85;
+}
+/* Banda de eslóganes: la luz de temporada en lugar de la eléctrica. */
+[data-season] .slogan-strip .alpha-rule {
+  background: linear-gradient(90deg, transparent, rgba(var(--season-light-rgb), 0.3) 20%, var(--season-light) 50%, rgba(var(--season-light-rgb), 0.3) 80%, transparent);
+  box-shadow: 0 0 8px rgba(var(--season-light-rgb), 0.5);
+}
+/* Agenda decembrina: el día de hoy se ilumina. */
+.season-date--now {
+  box-shadow: 0 0 0 1px rgba(var(--season-light-rgb), 0.7), 0 0 30px -8px rgba(var(--season-light-rgb), 0.7);
+}
+
+/* ---------- Black Friday ---------- */
+
+.bf-panel {
+  background:
+    radial-gradient(60% 90% at 85% 0%, rgba(122, 176, 240, 0.18), transparent 70%),
+    #000;
+  box-shadow: inset 0 0 0 1px rgba(201, 209, 220, 0.25), 0 0 60px -20px rgba(122, 176, 240, 0.45);
+}
+.bf-title {
+  background: linear-gradient(180deg, #ffffff 0%, #e3e8ef 38%, #8592a5 56%, #dfe5ec 78%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.06em;
+  filter: drop-shadow(0 0 18px rgba(122, 176, 240, 0.35));
+}
+[data-campaign="blackfriday"] .discount-badge {
+  background: #000;
+  color: #fff;
+  border-color: rgba(201, 209, 220, 0.5);
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   Animaciones
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .season-light {
+    animation: season-twinkle 3s ease-in-out infinite alternate;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes season-twinkle {
+    from { opacity: 1; }
+    to { opacity: 0.35; }
+  }
+
+  .season-star {
+    transform-origin: center;
+    animation: season-star 6s ease-in-out infinite;
+  }
+  @keyframes season-star {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+    50% { transform: scale(1.08) rotate(8deg); opacity: 1; }
+  }
+
+  .season-moon {
+    animation: season-moon 8s ease-in-out infinite alternate;
+  }
+  @keyframes season-moon {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+  }
+
+  .season-dot {
+    animation: season-dot 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes season-dot {
+    from { opacity: 1; }
+    to { opacity: 0.45; }
+  }
+}

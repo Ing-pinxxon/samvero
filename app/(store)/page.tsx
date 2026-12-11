@@ -5,14 +5,13 @@ import TrustBadges from "@/components/TrustBadges";
 import CategoryCard from "@/components/CategoryCard";
 import ProductGrid from "@/components/ProductGrid";
 import SloganStrip from "@/components/SloganStrip";
-import HalloweenHero from "@/components/promo/HalloweenHero";
-import { Moon, Witch } from "@/components/promo/HalloweenDecor";
 import FlashDeals from "@/components/promo/FlashDeals";
 import CategoryDeals from "@/components/promo/CategoryDeals";
-import NavidadHero from "@/components/promo/NavidadHero";
+import SeasonHero from "@/components/promo/SeasonHero";
+import AlphaBackdrop from "@/components/brand/AlphaBackdrop";
+import AlphaLogo from "@/components/brand/AlphaLogo";
 import BlackFridayBanner from "@/components/promo/BlackFridayBanner";
 import DecemberCalendar from "@/components/promo/DecemberCalendar";
-import { BethlehemStar, LightGarland } from "@/components/promo/NavidadDecor";
 import type { Metadata } from "next";
 import { getCategories, getDiscountedProducts, getFeaturedProducts } from "@/lib/data";
 import { getSeason } from "@/lib/season";
@@ -36,13 +35,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {season.theme === "halloween" ? (
-        <HalloweenHero promoEndsAt={season.campaign?.endsAt ?? null} spotlight={spotlight} />
-      ) : season.theme === "navidad" ? (
-        <NavidadHero season={season} spotlight={spotlight} />
-      ) : (
-        <Hero />
-      )}
+      {season.theme ? <SeasonHero season={season} spotlight={spotlight} /> : <Hero />}
       {season.campaign?.id === "blackfriday" && (
         <BlackFridayBanner campaign={season.campaign} maxDiscount={deals[0]?.discount ?? null} />
       )}
@@ -57,7 +50,8 @@ export default async function HomePage() {
       <section className="container-page py-16">
         <div className="mb-8 flex items-end justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-navy">Categorías principales</h2>
+            <SectionEyebrow>Explora</SectionEyebrow>
+            <h2 className="mt-2 text-3xl font-bold text-navy">Categorías principales</h2>
             <p className="mt-1 text-slatebrand">
               Encuentra justo lo que buscas, organizado para ti.
             </p>
@@ -81,7 +75,8 @@ export default async function HomePage() {
         <div className="container-page">
           <div className="mb-8 flex items-end justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-navy">Productos destacados</h2>
+              <SectionEyebrow>Selección ALPHA</SectionEyebrow>
+              <h2 className="mt-2 text-3xl font-bold text-navy">Productos destacados</h2>
               <p className="mt-1 text-slatebrand">
                 Lo más querido por nuestros clientes.
               </p>
@@ -99,40 +94,37 @@ export default async function HomePage() {
 
       <SloganStrip theme={season.theme} />
 
-      {/* CTA */}
+      {/* CTA: Alpha es la primera letra, el comienzo */}
       <section className="container-page py-16">
-        <div className="hw-cta relative overflow-hidden rounded-3xl bg-navy px-8 py-14 text-center text-white">
-          {season.theme === "navidad" && (
-            <>
-              <LightGarland count={16} className="absolute inset-x-0 top-0" />
-              <BethlehemStar className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 opacity-40" />
-            </>
-          )}
-          {season.theme === "halloween" && (
-            <>
-              <Moon className="left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 opacity-30" />
-              <Witch className="hw-witch-fly absolute left-0 top-6 w-28" />
-            </>
-          )}
-          <div
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/20 blur-3xl"
-            aria-hidden
-          />
-          <h2 className="relative text-3xl font-bold sm:text-4xl">
-            SAMVERO es el comienzo de algo grande
+        <div className="surface-alpha relative overflow-hidden rounded-3xl px-8 py-14 text-center">
+          <AlphaBackdrop />
+          <AlphaLogo className="mx-auto h-28 sm:h-32" sizes="200px" />
+          <h2 className="mt-8 text-3xl font-bold sm:text-4xl">
+            ALPHA es el comienzo de <span className="text-steel">algo grande</span>
           </h2>
-          <p className="relative mx-auto mt-3 max-w-xl text-white/75">
+          <p className="mx-auto mt-3 max-w-xl text-brand-100/80">
             Descubre productos que transforman tu día a día. Calidad, innovación y
             tendencia en un solo lugar.
           </p>
-          <Link
-            href="/tienda"
-            className="btn-primary relative mt-7"
-          >
+          <Link href="/tienda" className="btn-primary mt-8 px-6 py-3.5 text-base">
             Explorar la tienda <ArrowRight className="h-5 w-5" />
           </Link>
         </div>
       </section>
     </>
+  );
+}
+
+/** Etiqueta sobre los títulos de sección: las tres franjas del logo + texto espaciado. */
+function SectionEyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="eyebrow flex items-center gap-3 text-brand">
+      <span className="alpha-bars alpha-bars--ink" aria-hidden>
+        <i />
+        <i />
+        <i />
+      </span>
+      {children}
+    </p>
   );
 }

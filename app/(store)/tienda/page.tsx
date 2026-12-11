@@ -6,7 +6,7 @@ import { getCategories, getProducts, type ProductSort } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Tienda",
   description:
-    "Explora todos los productos de SAMVERO: tecnología, hogar, iluminación, organización y regalos con envíos a todo Colombia.",
+    "Explora todos los productos de ALPHA: tecnología, hogar, iluminación, organización y regalos con envíos a todo Colombia.",
   alternates: { canonical: "/tienda" },
 };
 

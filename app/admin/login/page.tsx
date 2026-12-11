@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, Mail, Loader2 } from "lucide-react";
-import SamveroLogo from "@/components/SamveroLogo";
+import AlphaLogo from "@/components/brand/AlphaLogo";
+import AlphaBackdrop from "@/components/brand/AlphaBackdrop";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -37,10 +38,11 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy px-4">
+    <div className="surface-alpha relative flex min-h-screen items-center justify-center overflow-hidden px-4">
+      <AlphaBackdrop />
       <div className="w-full max-w-sm">
         <div className="mb-6 flex justify-center">
-          <SamveroLogo variant="light" />
+          <AlphaLogo priority className="h-28" sizes="180px" />
         </div>
         <div className="rounded-2xl bg-white p-7 shadow-2xl">
           <h1 className="text-xl font-bold text-navy">Panel de administración</h1>
@@ -60,7 +62,7 @@ export default function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@samvero.co"
+                  placeholder="admin@tutienda.co"
                   className="w-full rounded-xl border border-navy/10 bg-light py-2.5 pl-10 pr-3 text-sm outline-none focus:border-brand focus:bg-white"
                 />
               </div>

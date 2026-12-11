@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 
-export const SESSION_COOKIE = "samvero_session";
+export const SESSION_COOKIE = "alpha_session";
 const ALG = "HS256";
 
 function getKey(): Uint8Array {

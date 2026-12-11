@@ -1,15 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ProductWithRelations } from "@/lib/data";
-import { Ghost } from "./HalloweenDecor";
-import { Bow } from "./NavidadDecor";
 
-const GRADIENTS = {
-  halloween: ["bg-gradient-to-br from-witch to-brand", "bg-gradient-to-br from-navy to-witch-600"],
-  navidad: ["bg-gradient-to-br from-[#D62839] to-[#8E0F1F]", "bg-gradient-to-br from-[#1E8E4E] to-[#0B3D22]"],
-  none: ["bg-gradient-to-br from-witch to-brand", "bg-gradient-to-br from-navy to-witch-600"],
-};
-const LABEL = { halloween: "🦇 Halloween", navidad: "🎄 Navidad", none: "Ofertas" };
+const LABEL = { halloween: "Halloween", navidad: "Navidad", none: "Ofertas" };
 
 type Deal = { product: ProductWithRelations; discount: number };
 
@@ -42,35 +35,23 @@ export default function CategoryDeals({
   return (
     <section className="category-deals container-page pt-8">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {banners.map((b, i) => (
+        {banners.map((b) => (
           <li key={b.slug}>
             <Link
               href={`/categoria/${b.slug}`}
-              className={
-                "group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 text-white shadow-card transition-transform hover:-translate-y-0.5 " +
-                GRADIENTS[t][i % 2]
-              }
+              className="surface-alpha group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-cardHover"
             >
-              {theme === "navidad" && (
-                <Bow
-                  className="hw-float absolute -right-1 -top-1 w-16 rotate-12"
-                  style={{ animationDelay: `${i * 0.8}s` }}
-                />
-              )}
-              {theme === "halloween" && (
-                <Ghost
-                  className="hw-float absolute -right-2 -top-1 w-14 opacity-90"
-                  style={{ animationDelay: `${i * 0.8}s` }}
-                />
-              )}
-              <span className="text-xs font-semibold uppercase tracking-wide text-white/80">
+              {/* Línea de luz diagonal en la esquina, como en el logo */}
+              <span aria-hidden className="alpha-blade !w-[420px]" style={{ left: "100%", top: "0%" }} />
+              <span className="eyebrow flex items-center gap-2 text-[10px] text-brand-200">
+                {theme && <span className="season-dot" aria-hidden />}
                 {LABEL[t]}
               </span>
-              <span className="mt-2 text-2xl font-extrabold leading-tight">
-                Hasta -{b.discount}%
-                <span className="block text-base font-semibold text-white/90">en {b.name}</span>
+              <span className="mt-3 text-2xl font-extrabold leading-tight">
+                Hasta <span className="text-steel">-{b.discount}%</span>
+                <span className="block text-base font-semibold text-brand-100">en {b.name}</span>
               </span>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-200 group-hover:text-white">
                 {b.count} {b.count === 1 ? "producto" : "productos"} en oferta
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </span>

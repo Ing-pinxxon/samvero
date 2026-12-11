@@ -1,6 +1,6 @@
-# SAMVERO — Tienda / Catálogo
+# ALPHA — Tienda / Catálogo
 
-Catálogo tipo marketplace para **SAMVERO** (Colombia). Los clientes navegan
+Catálogo tipo marketplace para **ALPHA** (Colombia). Los clientes navegan
 productos por categoría, ven precios en COP, agregan al carrito y **finalizan el
 pedido por WhatsApp**. Incluye un **panel de administración** con login para
 gestionar productos y categorías.
@@ -8,7 +8,7 @@ gestionar productos y categorías.
 ## Stack
 
 - **Next.js 14** (App Router) + **TypeScript**
-- **Tailwind CSS** (tema de marca: navy `#0D1B2A` + naranja `#FF6A00`, fuente Poppins)
+- **Tailwind CSS** (tema de marca ALPHA: azul `#03193D` + acero cepillado, fuente Poppins — ver [Identidad de marca](#identidad-de-marca-alpha))
 - **Prisma ORM + PostgreSQL** (Vercel Postgres / Neon)
 - **Zustand** (carrito con persistencia en el navegador)
 - **jose** (sesión de admin en cookie httpOnly) + `bcryptjs`
@@ -88,7 +88,7 @@ Ya viene optimizado para buscadores:
 
 > **Importante para producción:** define `NEXT_PUBLIC_SITE_URL` en Vercel con la
 > **URL real** del sitio. Si ya tienes dominio propio usa `https://tudominio.com`;
-> si todavía no, usa la URL que te da Vercel (ej. `https://samvero.vercel.app`).
+> si todavía no, usa la URL que te da Vercel (ej. `https://tu-proyecto.vercel.app`).
 > De ahí salen los `canonical`, el sitemap y las URLs de OpenGraph. Si no la
 > defines, el código usa automáticamente la URL de producción de Vercel
 > (`VERCEL_PROJECT_PRODUCTION_URL`); en local usa `http://localhost:3000`.
@@ -105,6 +105,30 @@ Ya viene optimizado para buscadores:
 - En desarrollo local, las imágenes subidas desde el panel se guardan en `public/uploads/`.
 - En producción (Vercel), se suben automáticamente a **Vercel Blob** en vez de
   disco (el sistema de archivos de Vercel es efímero) — ver [DEPLOY.md](DEPLOY.md).
+
+## Identidad de marca ALPHA
+
+Todo sale del logo (`public/brand/alpha-original.jpg`): un triángulo de acero
+cepillado sobre azul profundo, cruzado por líneas de luz diagonales.
+
+| Elemento | Dónde vive | Uso |
+| --- | --- | --- |
+| **Logo** | `public/brand/alpha-logo.png` → `components/brand/AlphaLogo.tsx` | La imagen original con el fondo retirado. Siempre sobre azul. |
+| **Íconos** | `app/icon.png`, `app/apple-icon.png`, `public/brand/icon-*.png` | Solo el triángulo, sobre azul. |
+| **Imagen al compartir** | `app/opengraph-image.jpg` | WhatsApp, Facebook, Google. |
+| **Azul ALPHA** | `navy` (`#03193D`, `800` `#0A2C59`, `950` `#010E26`) | Encabezado, portada, franjas, pie, textos. |
+| **Acero** | `brand` (`#4E5D73` sobre claro, `100–300` sobre azul) + `.btn-primary`, `.badge-steel`, `.bg-steel`, `.text-steel` | Botones de compra, insignias de descuento, palabras destacadas. |
+| **Luz eléctrica** | `glow` (`#7AB0F0`) + `.alpha-blade`, `.alpha-rule`, `AlphaBackdrop` | Líneas diagonales a 45°, línea bajo el menú. Solo detalles. |
+| **Franjas** | `.alpha-bars` (`--ink` sobre claro) | Separadores y etiquetas de sección. |
+
+Reglas: la acción siempre es acero; el azul es la superficie; la luz es un
+detalle, nunca un fondo. Títulos en Poppins; etiquetas en mayúsculas espaciadas
+(`.eyebrow`), como las letras del logo.
+
+**Temporadas** (`lib/season.ts` + `app/seasons.css` + `components/promo/SeasonHero.tsx`):
+mismas fechas y ofertas de siempre, pero ALPHA no se disfraza: solo cambia el
+color de la luz — ámbar en Halloween, cálida en Navidad (alumbrado fino y un
+destello), eléctrica sobre negro en Black Friday.
 
 ## Despliegue
 

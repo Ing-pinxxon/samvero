@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, Package, FolderTree, LogOut } from "lucide-react";
 import { clsx } from "clsx";
-import SamveroLogo from "@/components/SamveroLogo";
+import AlphaLogo from "@/components/brand/AlphaLogo";
 
 const links = [
   { href: "/admin", label: "Inicio", icon: LayoutDashboard },
@@ -26,9 +26,9 @@ export default function AdminMobileBar() {
   };
 
   return (
-    <div className="sticky top-0 z-30 border-b border-navy/10 bg-navy text-white lg:hidden">
+    <div className="sticky top-0 z-30 border-b border-navy/10 bg-navy-950 text-white lg:hidden">
       <div className="flex items-center justify-between px-4 py-3">
-        <SamveroLogo variant="light" />
+        <AlphaLogo className="h-10" sizes="62px" />
         <button
           onClick={logout}
           aria-label="Cerrar sesión"
@@ -44,7 +44,7 @@ export default function AdminMobileBar() {
             href={href}
             className={clsx(
               "flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium",
-              isActive(href) ? "bg-brand text-white" : "bg-white/10 text-white/80"
+              isActive(href) ? "bg-steel text-navy shadow-steel" : "bg-white/10 text-white/80"
             )}
           >
             <Icon className="h-4 w-4" /> {label}

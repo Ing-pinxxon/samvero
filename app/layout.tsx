@@ -1,41 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Creepster, Mountains_of_Christmas, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import "./sello.css";
-import "./season-night.css";
-import "./halloween.css";
-import "./navidad.css";
+import "./seasons.css";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteConfig, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-poppins",
   display: "swap",
 });
 
-// Tipografía de títulos en temporada de Halloween. Sin precarga: el navegador
-// solo la descarga cuando una página de temporada la usa.
-const creepster = Creepster({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-spooky",
-  display: "swap",
-  preload: false,
-});
-
-// Tipografía de títulos en temporada de Navidad (misma lógica: sin precarga).
-const xmas = Mountains_of_Christmas({
-  subsets: ["latin"],
-  weight: "700",
-  variable: "--font-xmas",
-  display: "swap",
-  preload: false,
-});
-
 export const viewport: Viewport = {
-  themeColor: "#FF6A00",
+  themeColor: "#03193D",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,7 +28,9 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "SAMVERO",
+    "ALPHA",
+    "ALPHA tienda",
+    "alphaa.col",
     "tienda online Colombia",
     "comprar tecnología Colombia",
     "productos para el hogar",
@@ -87,11 +68,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
   verification: {
     google: "eAgMIDN5Tz2GUEViyIHoP6q0YLjDrOU58MlLkVcKfB0",
   },
@@ -103,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${poppins.variable} ${creepster.variable} ${xmas.variable}`}>
+    <html lang="es" className={poppins.variable}>
       <body className="font-sans">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {children}

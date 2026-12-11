@@ -19,9 +19,12 @@ export default function SearchBox({
   className,
   placeholder = "Busca productos, categorías...",
   onNavigate,
+  tone = "light",
 }: {
   className?: string;
   placeholder?: string;
+  /** "dark": para el encabezado azul de ALPHA. */
+  tone?: "light" | "dark";
   /** Se llama tras navegar (útil para cerrar el menú móvil). */
   onNavigate?: () => void;
 }) {
@@ -114,7 +117,12 @@ export default function SearchBox({
   return (
     <div ref={boxRef} className={clsx("relative", className)}>
       <form onSubmit={onSubmit} className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slatebrand" />
+        <Search
+          className={clsx(
+            "pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2",
+            tone === "dark" ? "text-brand-200" : "text-slatebrand"
+          )}
+        />
         <input
           value={query}
           onChange={(e) => {
@@ -130,15 +138,25 @@ export default function SearchBox({
           aria-expanded={showDropdown}
           aria-controls="search-suggestions"
           aria-autocomplete="list"
-          className="w-full rounded-xl border border-navy/10 bg-light py-2.5 pl-10 pr-9 text-sm text-navy outline-none transition focus:border-brand focus:bg-white"
+          className={clsx(
+            "w-full rounded-xl border py-2.5 pl-10 pr-9 text-sm outline-none transition",
+            tone === "dark"
+              ? "border-white/15 bg-white/[0.07] text-white placeholder:text-brand-200/70 focus:border-glow/70 focus:bg-white/10 focus:shadow-glow"
+              : "border-navy/10 bg-light text-navy focus:border-brand focus:bg-white"
+          )}
         />
         {loading && (
-          <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-slatebrand" />
+          <Loader2
+            className={clsx(
+              "absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin",
+              tone === "dark" ? "text-brand-200" : "text-slatebrand"
+            )}
+          />
         )}
       </form>
 
       {showDropdown && (
-        <div className="hw-light absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-navy/10 bg-white shadow-lg">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-navy/10 bg-white shadow-lg">
           {results.length > 0 ? (
             <ul
               id="search-suggestions"

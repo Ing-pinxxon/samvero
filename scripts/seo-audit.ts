@@ -121,7 +121,7 @@ async function main() {
   const perfect = rows.filter((r) => r.issues.length === 0).length;
 
   const lines: string[] = [];
-  lines.push(`# Auditoría SEO de productos — SAMVERO`);
+  lines.push(`# Auditoría SEO de productos — ALPHA`);
   lines.push("");
   lines.push(`Generado: ${new Date().toISOString()}`);
   lines.push("");

@@ -1,7 +1,25 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+
+/**
+ * El carrito se guardaba como "samvero-cart" antes del cambio de marca. Se
+ * sigue leyendo esa clave para que nadie pierda lo que ya tenía agregado; al
+ * primer guardado pasa a "alpha-cart" y la vieja se borra.
+ */
+const LEGACY_CART_KEY = "samvero-cart";
+const cartStorage = createJSONStorage(() => {
+  const ls = window.localStorage; // en el servidor lanza y persist lo ignora
+  return {
+    getItem: (name: string) => ls.getItem(name) ?? ls.getItem(LEGACY_CART_KEY),
+    setItem: (name: string, value: string) => {
+      ls.setItem(name, value);
+      ls.removeItem(LEGACY_CART_KEY);
+    },
+    removeItem: (name: string) => ls.removeItem(name),
+  };
+});
 
 export type CartItem = {
   id: number;
@@ -72,7 +90,8 @@ export const useCart = create<CartState>()(
       toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
     }),
     {
-      name: "samvero-cart",
+      name: "alpha-cart",
+      storage: cartStorage,
       partialize: (state) => ({ items: state.items }),
     }
   )

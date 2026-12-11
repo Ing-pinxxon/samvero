@@ -36,10 +36,11 @@ export default function FlashDeals({
 
   return (
     <section className="container-page pt-12">
-      <div className="flash-deals relative rounded-3xl bg-gradient-to-br from-brand-50 to-white p-5 ring-1 ring-brand/15 sm:p-7">
+      <div className="flash-deals relative overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-br from-light via-white to-white p-5 sm:p-7">
+        <div aria-hidden className="alpha-rule absolute inset-x-0 top-0" />
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-brand-100 shadow-glow">
               <Zap className="h-5 w-5 fill-current" />
             </span>
             <h2 className="text-2xl font-bold text-navy sm:text-3xl">
@@ -67,7 +68,7 @@ export default function FlashDeals({
               <li key={product.id} className="w-44 shrink-0 snap-start sm:w-52">
                 <Link
                   href={`/producto/${product.slug}`}
-                  className="hw-light group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/5 bg-white shadow-card transition-shadow hover:shadow-cardHover"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/5 bg-white shadow-card transition-shadow hover:shadow-cardHover"
                 >
                   <div className="relative aspect-square overflow-hidden bg-light">
                     <ProductImage
@@ -77,14 +78,14 @@ export default function FlashDeals({
                       sizes="208px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="discount-badge absolute left-2 top-2 rounded-full bg-brand px-2.5 py-1 text-xs font-extrabold text-white shadow">
+                    <span className="discount-badge badge-steel absolute left-2 top-2 px-2 py-1">
                       -{discount}%
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col gap-1 p-3">
                     <h3 className="line-clamp-2 text-xs font-semibold text-navy">{product.name}</h3>
                     <div className="mt-auto flex flex-wrap items-baseline gap-x-1.5">
-                      <span className="text-lg font-extrabold text-brand">{formatCop(product.priceCop)}</span>
+                      <span className="text-lg font-extrabold text-navy">{formatCop(product.priceCop)}</span>
                       {product.compareAtPriceCop && (
                         <span className="text-xs text-slatebrand line-through">
                           {formatCop(product.compareAtPriceCop)}
@@ -101,7 +102,7 @@ export default function FlashDeals({
                     {scaled && (
                       <div className="h-1.5 overflow-hidden rounded-full bg-brand-100">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-brand to-red-500"
+                          className={low ? "h-full rounded-full bg-red-600" : "h-full rounded-full bg-gradient-to-r from-navy to-navy-600"}
                           style={{ width: `${Math.max(8, (product.stock / STOCK_SCALE) * 100)}%` }}
                         />
                       </div>

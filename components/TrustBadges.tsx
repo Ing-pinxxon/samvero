@@ -29,7 +29,7 @@ export default function TrustBadges() {
       <div className="container-page grid grid-cols-2 gap-6 py-8 lg:grid-cols-4">
         {badges.map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+            <span className="bg-steel inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy/10 text-navy shadow-steel">
               <Icon className="h-6 w-6" />
             </span>
             <div>

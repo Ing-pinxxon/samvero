@@ -26,7 +26,7 @@ export default async function AdminDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-navy">Dashboard</h1>
-          <p className="text-sm text-slatebrand">Resumen de tu tienda SAMVERO.</p>
+          <p className="text-sm text-slatebrand">Resumen de tu tienda ALPHA.</p>
         </div>
         <Link href="/admin/productos/nuevo" className="btn-primary">
           <Plus className="h-5 w-5" /> Nuevo producto

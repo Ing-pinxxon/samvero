@@ -24,14 +24,14 @@ export async function generateMetadata({
   if (!category) return { title: "Categoría" };
   const description =
     category.tagline ??
-    `Compra productos de ${category.name} en SAMVERO con envíos a todo Colombia.`;
+    `Compra productos de ${category.name} en ALPHA con envíos a todo Colombia.`;
   return {
     title: category.name,
     description,
     alternates: { canonical: `/categoria/${category.slug}` },
     openGraph: {
       type: "website",
-      title: `${category.name} | SAMVERO`,
+      title: `${category.name} | ALPHA`,
       description,
       url: `/categoria/${category.slug}`,
       images: category.imageUrl ? [category.imageUrl] : [],
