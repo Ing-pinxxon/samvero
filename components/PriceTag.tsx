@@ -40,11 +40,11 @@ export default function PriceTag({
             {formatCop(compareAtPriceCop)}
           </span>
           {size === "lg" ? (
-            <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700">
+            <span className="savings-chip rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700">
               Ahorras {formatCop(compareAtPriceCop - priceCop)} (-{discount}%)
             </span>
           ) : (
-            <span className="badge-steel">
+            <span className="discount-badge badge-steel">
               -{discount}%
             </span>
           )}

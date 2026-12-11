@@ -9,7 +9,7 @@ import type { Campaign } from "@/lib/season";
 /** Punto de luz con el color de cada campaña. */
 const ACCENT: Record<Campaign["id"], string> = {
   halloween: "bg-ember shadow-[0_0_10px_2px_rgba(242,165,65,0.7)]",
-  navidad: "bg-champagne shadow-[0_0_10px_2px_rgba(235,217,168,0.7)]",
+  navidad: "bg-led shadow-[0_0_10px_2px_rgba(255,212,59,0.85)]",
   blackfriday: "bg-glow-300 shadow-[0_0_10px_2px_rgba(122,176,240,0.8)]",
 };
 

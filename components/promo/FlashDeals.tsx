@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight, Gift, Zap } from "lucide-react";
+import { clsx } from "clsx";
 import ProductImage from "../ProductImage";
 import Countdown from "./Countdown";
 import { formatCop } from "@/lib/format";
@@ -19,9 +20,12 @@ type Deal = { product: ProductWithRelations; discount: number };
 export default function FlashDeals({
   deals,
   campaign,
+  festive = false,
 }: {
   deals: Deal[];
   campaign: Campaign | null;
+  /** Navidad: panel azul con marco de luces LED que corren. */
+  festive?: boolean;
 }) {
   if (deals.length === 0) return null;
   const promoEndsAt = campaign?.endsAt ?? null;
@@ -36,25 +40,46 @@ export default function FlashDeals({
 
   return (
     <section className="container-page pt-12">
-      <div className="flash-deals relative overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-br from-light via-white to-white p-5 sm:p-7">
-        <div aria-hidden className="alpha-rule absolute inset-x-0 top-0" />
+      <div
+        className={clsx(
+          "flash-deals relative p-5 sm:p-7",
+          festive
+            ? "led-marquee text-white [--marquee-pad:1.25rem] sm:[--marquee-pad:1.75rem]"
+            : "overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-br from-light via-white to-white"
+        )}
+      >
+        {!festive && <div aria-hidden className="alpha-rule absolute inset-x-0 top-0" />}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-brand-100 shadow-glow">
-              <Zap className="h-5 w-5 fill-current" />
-            </span>
-            <h2 className="text-2xl font-bold text-navy sm:text-3xl">
+            {festive ? (
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-xmas text-white shadow-[0_0_18px_-2px_rgba(229,56,59,0.8)] ring-1 ring-gold/60">
+                <Gift className="h-5 w-5" />
+              </span>
+            ) : (
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-brand-100 shadow-glow">
+                <Zap className="h-5 w-5 fill-current" />
+              </span>
+            )}
+            <h2 className={clsx("text-2xl font-bold sm:text-3xl", festive ? "text-white" : "text-navy")}>
               {title}
             </h2>
             {promoEndsAt && (
-              <span className="flex items-center gap-2 text-sm font-semibold text-navy/70">
-                Terminan en <Countdown endsAt={promoEndsAt} variant="dark" />
+              <span
+                className={clsx(
+                  "flex items-center gap-2 text-sm font-semibold",
+                  festive ? "text-brand-100" : "text-navy/70"
+                )}
+              >
+                Terminan en <Countdown endsAt={promoEndsAt} variant={festive ? "light" : "dark"} />
               </span>
             )}
           </div>
           <Link
             href="/ofertas"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+            className={clsx(
+              "inline-flex items-center gap-1 text-sm font-semibold hover:underline",
+              festive ? "text-led-300" : "text-brand"
+            )}
           >
             Ver todas <ArrowRight className="h-4 w-4" />
           </Link>

@@ -9,7 +9,7 @@ type Message = { text: string; icon: LucideIcon; season?: boolean };
 /**
  * Barra superior de beneficios. En pantallas anchas muestra todos los
  * mensajes; en móvil los rota uno a uno. Los de temporada llevan el color de
- * luz de la temporada (cálida en Navidad, ámbar en Halloween).
+ * la temporada (dorado sobre rojo navideño en Navidad, ámbar en Halloween).
  */
 export default function PromoBar({
   seasonMessages,
@@ -38,7 +38,7 @@ export default function PromoBar({
   const accent = bf
     ? "text-glow-300"
     : theme === "navidad"
-      ? "text-champagne"
+      ? "text-gold"
       : theme === "halloween"
         ? "text-ember"
         : "text-white";
@@ -47,7 +47,10 @@ export default function PromoBar({
     const Icon = m.icon;
     return (
       <>
-        <Icon className={clsx("h-3.5 w-3.5 shrink-0", m.season ? accent : "text-brand-300")} aria-hidden />
+        <Icon
+          className={clsx("h-3.5 w-3.5 shrink-0", m.season ? accent : theme === "navidad" ? "text-gold" : "text-brand-300")}
+          aria-hidden
+        />
         <span className={m.season ? accent : undefined}>{m.text}</span>
       </>
     );

@@ -48,7 +48,7 @@ export default function CategoryDeals({
                 {LABEL[t]}
               </span>
               <span className="mt-3 text-2xl font-extrabold leading-tight">
-                Hasta <span className="text-steel">-{b.discount}%</span>
+                Hasta <span className={theme === "navidad" ? "text-led" : "text-steel"}>-{b.discount}%</span>
                 <span className="block text-base font-semibold text-brand-100">en {b.name}</span>
               </span>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-200 group-hover:text-white">
