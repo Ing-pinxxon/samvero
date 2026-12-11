@@ -8,7 +8,7 @@ import SloganStrip from "@/components/SloganStrip";
 import FlashDeals from "@/components/promo/FlashDeals";
 import CategoryDeals from "@/components/promo/CategoryDeals";
 import SeasonHero from "@/components/promo/SeasonHero";
-import WoodBackdrop from "@/components/brand/WoodBackdrop";
+import AlphaBackdrop from "@/components/brand/AlphaBackdrop";
 import AlphaLogo from "@/components/brand/AlphaLogo";
 import BlackFridayBanner from "@/components/promo/BlackFridayBanner";
 import DecemberCalendar from "@/components/promo/DecemberCalendar";
@@ -51,7 +51,7 @@ export default async function HomePage() {
         <div className="mb-8 flex items-end justify-between">
           <div>
             <SectionEyebrow>Explora</SectionEyebrow>
-            <h2 className="mt-2 text-3xl font-semibold text-ink">Categorías principales</h2>
+            <h2 className="mt-2 text-3xl font-bold text-navy">Categorías principales</h2>
             <p className="mt-1 text-slatebrand">
               Encuentra justo lo que buscas, organizado para ti.
             </p>
@@ -76,7 +76,7 @@ export default async function HomePage() {
           <div className="mb-8 flex items-end justify-between">
             <div>
               <SectionEyebrow>Selección ALPHA</SectionEyebrow>
-              <h2 className="mt-2 text-3xl font-semibold text-ink">Productos destacados</h2>
+              <h2 className="mt-2 text-3xl font-bold text-navy">Productos destacados</h2>
               <p className="mt-1 text-slatebrand">
                 Lo más querido por nuestros clientes.
               </p>
@@ -96,13 +96,11 @@ export default async function HomePage() {
 
       {/* CTA: Alpha es la primera letra, el comienzo */}
       <section className="container-page py-16">
-        <div className="surface-wood relative overflow-hidden rounded-3xl px-8 py-14 text-center">
-          <WoodBackdrop sconce={false} />
-          {/* La placa del logo colgada sobre un estante iluminado */}
-          <AlphaLogo className="mx-auto h-28 sm:h-36" sizes="210px" />
-          <div aria-hidden className="wood-shelf mx-auto mt-5 w-56 sm:w-72" />
-          <h2 className="mt-12 text-3xl font-semibold sm:text-4xl">
-            ALPHA es el comienzo de <span className="text-honey italic">algo grande</span>
+        <div className="surface-alpha relative overflow-hidden rounded-3xl px-8 py-14 text-center">
+          <AlphaBackdrop />
+          <AlphaLogo className="mx-auto h-28 sm:h-32" sizes="200px" />
+          <h2 className="mt-8 text-3xl font-bold sm:text-4xl">
+            ALPHA es el comienzo de <span className="text-steel">algo grande</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-brand-100/80">
             Descubre productos que transforman tu día a día. Calidad, innovación y

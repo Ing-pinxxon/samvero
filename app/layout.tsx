@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import "./sello.css";
 import "./seasons.css";
@@ -13,17 +13,8 @@ const poppins = Poppins({
   display: "swap",
 });
 
-// Serif cálida para los títulos grandes (tono de revista de decoración).
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "opsz"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#2B1D14",
+  themeColor: "#03193D",
   width: "device-width",
   initialScale: 1,
 };
@@ -88,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${poppins.variable} ${fraunces.variable}`}>
+    <html lang="es" className={poppins.variable}>
       <body className="font-sans">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {children}

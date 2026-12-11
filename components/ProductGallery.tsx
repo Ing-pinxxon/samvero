@@ -15,7 +15,7 @@ export default function ProductGallery({ images, name }: Props) {
 
   return (
     <div className="product-gallery flex flex-col gap-4">
-      <div className="relative aspect-square overflow-hidden rounded-2xl border border-ink/5 bg-light">
+      <div className="relative aspect-square overflow-hidden rounded-2xl border border-navy/5 bg-light">
         <ProductImage
           src={gallery[active]?.url}
           alt={gallery[active]?.alt ?? name}
@@ -36,7 +36,7 @@ export default function ProductGallery({ images, name }: Props) {
               aria-label={`Ver imagen ${i + 1}`}
               className={clsx(
                 "relative h-20 w-20 overflow-hidden rounded-xl border-2 bg-light transition-colors",
-                i === active ? "border-brand" : "border-transparent hover:border-ink/20"
+                i === active ? "border-brand" : "border-transparent hover:border-navy/20"
               )}
             >
               <ProductImage

@@ -30,7 +30,7 @@ export default async function AdminProductsPage() {
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-ink">Productos</h1>
+          <h1 className="text-2xl font-bold text-navy">Productos</h1>
           <p className="text-sm text-slatebrand">
             {rows.length} {rows.length === 1 ? "producto" : "productos"} en total.
           </p>

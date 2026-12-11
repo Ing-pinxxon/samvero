@@ -32,7 +32,7 @@ export default function AdminNav({ email }: { email: string }) {
   };
 
   return (
-    <aside className="surface-wood relative flex h-full flex-col border-r border-ink/10">
+    <aside className="surface-alpha relative flex h-full flex-col border-r border-navy/10">
       <div className="border-b border-white/10 p-5">
         <AlphaLogo className="h-14" sizes="90px" />
         <p className="mt-2 text-xs text-white/50">Panel de administración</p>
@@ -46,7 +46,7 @@ export default function AdminNav({ email }: { email: string }) {
             className={clsx(
               "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
               isActive(href)
-                ? "chip-ceramic text-ink shadow-soft"
+                ? "bg-steel text-navy shadow-steel"
                 : "text-white/70 hover:bg-white/10 hover:text-white"
             )}
           >

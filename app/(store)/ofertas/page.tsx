@@ -24,11 +24,11 @@ export default async function OfertasPage() {
     <div className="container-page py-10">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-brand-100 shadow-glow">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-brand-100 shadow-glow">
             <Tag className="h-6 w-6" />
           </span>
           <div>
-            <h1 className="text-3xl font-semibold text-ink">
+            <h1 className="text-3xl font-bold text-navy">
               {season.campaign ? `Ofertas de ${season.campaign.name}` : "Ofertas"}
             </h1>
             <p className="text-slatebrand">
@@ -39,7 +39,7 @@ export default async function OfertasPage() {
           </div>
         </div>
         {season.campaign && (
-          <div className="flex items-center gap-2 text-sm font-semibold text-ink/70">
+          <div className="flex items-center gap-2 text-sm font-semibold text-navy/70">
             Terminan en <Countdown endsAt={season.campaign.endsAt} variant="dark" />
           </div>
         )}

@@ -142,17 +142,17 @@ export default function ProductForm({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand";
+    "w-full rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-6 lg:grid-cols-3">
       {/* Columna principal */}
       <div className="space-y-5 lg:col-span-2">
-        <div className="rounded-2xl border border-ink/5 bg-white p-6 shadow-card">
-          <h2 className="mb-4 font-semibold text-ink">Información</h2>
+        <div className="rounded-2xl border border-navy/5 bg-white p-6 shadow-card">
+          <h2 className="mb-4 font-bold text-navy">Información</h2>
           <div className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink">
+              <label className="mb-1.5 block text-sm font-medium text-navy">
                 Nombre *
               </label>
               <input
@@ -163,7 +163,7 @@ export default function ProductForm({
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink">
+              <label className="mb-1.5 block text-sm font-medium text-navy">
                 Descripción
               </label>
               <textarea
@@ -177,8 +177,8 @@ export default function ProductForm({
         </div>
 
         {/* Imágenes */}
-        <div className="rounded-2xl border border-ink/5 bg-white p-6 shadow-card">
-          <h2 className="mb-1 font-semibold text-ink">Imágenes</h2>
+        <div className="rounded-2xl border border-navy/5 bg-white p-6 shadow-card">
+          <h2 className="mb-1 font-bold text-navy">Imágenes</h2>
           <p className="mb-4 text-xs text-slatebrand">
             La primera imagen será la principal. Sube archivos o pega una URL.
           </p>
@@ -188,7 +188,7 @@ export default function ProductForm({
               {form.images.map((url, i) => (
                 <div
                   key={`${url}-${i}`}
-                  className="group relative aspect-square overflow-hidden rounded-xl border border-ink/10 bg-light"
+                  className="group relative aspect-square overflow-hidden rounded-xl border border-navy/10 bg-light"
                 >
                   <ProductImage
                     src={url}
@@ -206,7 +206,7 @@ export default function ProductForm({
                     type="button"
                     onClick={() => removeImage(i)}
                     aria-label="Quitar imagen"
-                    className="absolute right-1 top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-white opacity-0 transition-opacity group-hover:opacity-100"
+                    className="absolute right-1 top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy/70 text-white opacity-0 transition-opacity group-hover:opacity-100"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -252,7 +252,7 @@ export default function ProductForm({
                     }
                   }}
                   placeholder="Pega una URL de imagen"
-                  className="w-full rounded-xl border border-ink/10 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand"
+                  className="w-full rounded-xl border border-navy/10 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand"
                 />
               </div>
               <button type="button" onClick={addImageUrl} className="btn-dark px-3">
@@ -263,8 +263,8 @@ export default function ProductForm({
         </div>
 
         {/* Ficha técnica */}
-        <div className="rounded-2xl border border-ink/5 bg-white p-6 shadow-card">
-          <h2 className="mb-1 flex items-center gap-2 font-semibold text-ink">
+        <div className="rounded-2xl border border-navy/5 bg-white p-6 shadow-card">
+          <h2 className="mb-1 flex items-center gap-2 font-bold text-navy">
             <ListChecks className="h-5 w-5 text-brand" /> Ficha técnica
           </h2>
           <p className="mb-4 text-xs text-slatebrand">
@@ -280,19 +280,19 @@ export default function ProductForm({
                     value={spec.label}
                     onChange={(e) => updateSpec(i, "label", e.target.value)}
                     placeholder="Característica (ej. Material)"
-                    className="w-2/5 rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand"
+                    className="w-2/5 rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand"
                   />
                   <input
                     value={spec.value}
                     onChange={(e) => updateSpec(i, "value", e.target.value)}
                     placeholder="Valor (ej. Aluminio anodizado)"
-                    className="flex-1 rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand"
+                    className="flex-1 rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand"
                   />
                   <button
                     type="button"
                     onClick={() => removeSpec(i)}
                     aria-label="Quitar característica"
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink hover:bg-brand/10 hover:text-brand"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-navy hover:bg-brand/10 hover:text-brand"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -313,11 +313,11 @@ export default function ProductForm({
 
       {/* Columna lateral */}
       <div className="space-y-5">
-        <div className="rounded-2xl border border-ink/5 bg-white p-6 shadow-card">
-          <h2 className="mb-4 font-semibold text-ink">Precio e inventario</h2>
+        <div className="rounded-2xl border border-navy/5 bg-white p-6 shadow-card">
+          <h2 className="mb-4 font-bold text-navy">Precio e inventario</h2>
           <div className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink">
+              <label className="mb-1.5 block text-sm font-medium text-navy">
                 Precio (COP) *
               </label>
               <input
@@ -332,7 +332,7 @@ export default function ProductForm({
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink">
+              <label className="mb-1.5 block text-sm font-medium text-navy">
                 Precio antes (opcional)
               </label>
               <input
@@ -350,7 +350,7 @@ export default function ProductForm({
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink">
+              <label className="mb-1.5 block text-sm font-medium text-navy">
                 Stock
               </label>
               <input
@@ -366,11 +366,11 @@ export default function ProductForm({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-ink/5 bg-white p-6 shadow-card">
-          <h2 className="mb-4 font-semibold text-ink">Organización</h2>
+        <div className="rounded-2xl border border-navy/5 bg-white p-6 shadow-card">
+          <h2 className="mb-4 font-bold text-navy">Organización</h2>
           <div className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink">
+              <label className="mb-1.5 block text-sm font-medium text-navy">
                 Categoría *
               </label>
               <select
@@ -391,21 +391,21 @@ export default function ProductForm({
                 ))}
               </select>
             </div>
-            <label className="flex items-center gap-2 text-sm text-ink">
+            <label className="flex items-center gap-2 text-sm text-navy">
               <input
                 type="checkbox"
                 checked={form.featured}
                 onChange={(e) => update("featured", e.target.checked)}
-                className="h-4 w-4 rounded border-ink/30 text-brand focus:ring-brand"
+                className="h-4 w-4 rounded border-navy/30 text-brand focus:ring-brand"
               />
               Destacado en la página principal
             </label>
-            <label className="flex items-center gap-2 text-sm text-ink">
+            <label className="flex items-center gap-2 text-sm text-navy">
               <input
                 type="checkbox"
                 checked={form.active}
                 onChange={(e) => update("active", e.target.checked)}
-                className="h-4 w-4 rounded border-ink/30 text-brand focus:ring-brand"
+                className="h-4 w-4 rounded border-navy/30 text-brand focus:ring-brand"
               />
               Activo (visible en la tienda)
             </label>

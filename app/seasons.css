@@ -1,30 +1,30 @@
 /* ==========================================================================
    Temporadas en clave ALPHA (Halloween, Navidad, Black Friday)
 
-   La tienda conserva siempre su estilo (madera, luz cálida, miel). Cada
-   temporada solo cambia el color de la luz y suma un detalle de hogar:
-     - Halloween:    brasa  (--season-light: #F08A3C) y una luna.
-     - Navidad:      cálida (--season-light: #FFD9A3), alumbrado y estrella.
-     - Black Friday: nogal casi negro con miel.
+   La tienda conserva siempre su estilo (azul, acero, líneas de luz). Cada
+   temporada solo cambia el color de la luz:
+     - Halloween:    ámbar  (--season-light: #F2A541)
+     - Navidad:      cálida (--season-light: #EBD9A8)
+     - Black Friday: eléctrica, sobre negro.
    [data-season] y [data-campaign] los pone el layout de la tienda por fecha.
    Toda animación está dentro de prefers-reduced-motion: no-preference.
    ========================================================================== */
 
 :root {
-  --season-light: #ffb866;
-  --season-light-rgb: 255, 184, 102;
+  --season-light: #7ab0f0;
+  --season-light-rgb: 122, 176, 240;
 }
 [data-season="halloween"] {
-  --season-light: #f08a3c;
-  --season-light-rgb: 240, 138, 60;
+  --season-light: #f2a541;
+  --season-light-rgb: 242, 165, 65;
 }
 [data-season="navidad"] {
-  --season-light: #ffd9a3;
-  --season-light-rgb: 255, 217, 163;
+  --season-light: #ebd9a8;
+  --season-light-rgb: 235, 217, 168;
 }
 [data-campaign="blackfriday"] {
-  --season-light: #efbe7a;
-  --season-light-rgb: 239, 190, 122;
+  --season-light: #b9d5fa;
+  --season-light-rgb: 185, 213, 250;
 }
 
 /* ---------- Portada de temporada ---------- */
@@ -48,43 +48,23 @@
     0 0 18px -6px rgba(var(--season-light-rgb), 0.6);
 }
 
-/* Alumbrado: bombillos de luz cálida (y algunos rojos y verdes) sobre un hilo. */
+/* Alumbrado: puntos de luz cálida sobre un hilo fino. */
 .season-light {
-  fill: #fff1d2;
-  filter: drop-shadow(0 0 3px rgba(255, 205, 140, 0.95)) drop-shadow(0 0 9px rgba(255, 184, 102, 0.6));
-}
-.season-light--red {
-  fill: #ff9a86;
-  filter: drop-shadow(0 0 3px rgba(240, 90, 70, 0.95)) drop-shadow(0 0 9px rgba(240, 90, 70, 0.55));
-}
-.season-light--green {
-  fill: #c9e6a0;
-  filter: drop-shadow(0 0 3px rgba(130, 180, 80, 0.95)) drop-shadow(0 0 9px rgba(130, 180, 80, 0.5));
+  fill: #fff6dc;
+  filter: drop-shadow(0 0 3px rgba(235, 217, 168, 0.95)) drop-shadow(0 0 8px rgba(235, 217, 168, 0.55));
 }
 
-/* Alumbrado de Halloween: bombillos naranja y algunos morados. */
-.season-hero--halloween .season-light {
-  fill: #ffc58a;
-  filter: drop-shadow(0 0 3px rgba(240, 138, 60, 0.95)) drop-shadow(0 0 9px rgba(240, 138, 60, 0.6));
-}
-.season-hero--halloween .season-light--red,
-.season-hero--halloween .season-light--green {
-  fill: #d9b8ff;
-  filter: drop-shadow(0 0 3px rgba(160, 100, 230, 0.95)) drop-shadow(0 0 9px rgba(160, 100, 230, 0.5));
-}
-
-/* Luna de Halloween: luna llena cálida con halo de brasa. */
+/* Luna de Halloween: halo ámbar y aro fino. */
 .season-moon {
   border-radius: 9999px;
-  background: radial-gradient(circle at 50% 50%, rgba(240, 138, 60, 0.3) 0%, rgba(240, 138, 60, 0.1) 38%, transparent 68%);
+  background: radial-gradient(circle at 50% 50%, rgba(242, 165, 65, 0.28) 0%, rgba(242, 165, 65, 0.1) 38%, transparent 68%);
 }
 .season-moon__ring {
   position: absolute;
-  inset: 30%;
+  inset: 26%;
   border-radius: 9999px;
-  background: radial-gradient(circle at 38% 34%, #ffe2b0 0%, #f6b46a 55%, #e08a3e 100%);
-  box-shadow: 0 0 30px rgba(240, 138, 60, 0.55), inset -8px -10px 18px rgba(150, 70, 20, 0.35);
-  opacity: 0.9;
+  border: 1px solid rgba(242, 165, 65, 0.55);
+  box-shadow: 0 0 24px rgba(242, 165, 65, 0.35), inset 0 0 24px rgba(242, 165, 65, 0.18);
 }
 
 /* ---------- Detalles en el resto de la tienda ---------- */
@@ -99,8 +79,8 @@
   background: linear-gradient(90deg, transparent, var(--season-light), transparent);
   opacity: 0.85;
 }
-/* Banda de eslóganes: la luz de temporada en la tira LED. */
-[data-season] .slogan-strip .led-strip {
+/* Banda de eslóganes: la luz de temporada en lugar de la eléctrica. */
+[data-season] .slogan-strip .alpha-rule {
   background: linear-gradient(90deg, transparent, rgba(var(--season-light-rgb), 0.3) 20%, var(--season-light) 50%, rgba(var(--season-light-rgb), 0.3) 80%, transparent);
   box-shadow: 0 0 8px rgba(var(--season-light-rgb), 0.5);
 }
@@ -113,23 +93,22 @@
 
 .bf-panel {
   background:
-    radial-gradient(60% 90% at 85% 0%, rgba(255, 184, 102, 0.22), transparent 70%),
-    #140d08;
-  box-shadow: inset 0 0 0 1px rgba(239, 190, 122, 0.25), 0 0 60px -20px rgba(255, 184, 102, 0.45);
+    radial-gradient(60% 90% at 85% 0%, rgba(122, 176, 240, 0.18), transparent 70%),
+    #000;
+  box-shadow: inset 0 0 0 1px rgba(201, 209, 220, 0.25), 0 0 60px -20px rgba(122, 176, 240, 0.45);
 }
 .bf-title {
-  background: linear-gradient(180deg, #fff3dc 0%, #f6c27a 45%, #c97a2c 60%, #f4c07a 80%, #fff3dc 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #e3e8ef 38%, #8592a5 56%, #dfe5ec 78%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   letter-spacing: 0.06em;
-  filter: drop-shadow(0 0 18px rgba(255, 184, 102, 0.35));
+  filter: drop-shadow(0 0 18px rgba(122, 176, 240, 0.35));
 }
 [data-campaign="blackfriday"] .discount-badge {
-  background: #140d08;
-  background-image: none;
-  color: #ffd9a3;
-  border-color: rgba(239, 190, 122, 0.5);
+  background: #000;
+  color: #fff;
+  border-color: rgba(201, 209, 220, 0.5);
   text-shadow: none;
 }
 

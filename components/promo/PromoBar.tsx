@@ -59,7 +59,7 @@ export default function PromoBar({
     <div
       className={clsx(
         "promo-bar border-b border-white/[0.06] text-[11px] font-medium tracking-wide text-brand-200",
-        bf ? "bg-black" : "bg-ink-950"
+        bf ? "bg-black" : "bg-navy-950"
       )}
     >
       <div className="container-page flex h-9 items-center justify-center">

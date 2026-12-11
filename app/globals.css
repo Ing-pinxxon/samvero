@@ -3,24 +3,25 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Sistema visual ALPHA — "hogar cálido"
-   Inspirado en una sala con pared de listones de madera y luz cálida:
-   - Madera de listones con luz LED desde arriba en las zonas oscuras
-     (encabezado, portada, franjas, pie).
-   - Paredes crema y papel cálido en el catálogo, para que las fotos luzcan.
-   - Miel para la acción (botones, descuentos), como la luz de los estantes.
-   - Estante flotante iluminado como sello de la marca.
-   - El azul del logo vive en su placa, como un cuadro en la pared.
+   Sistema visual ALPHA
+   - Azul profundo con textura fina (el fondo del logo).
+   - Acero cepillado para la acción: botones, insignias y acentos.
+   - Líneas de luz diagonales a 45° (los destellos del logo) como firma.
    ========================================================================== */
 
 :root {
   --font-poppins: "Poppins", system-ui, sans-serif;
 
-  --honey: linear-gradient(180deg, #f9d595 0%, #efb466 55%, #e49d48 100%);
-  --honey-hover: linear-gradient(180deg, #fde0aa 0%, #f4c07a 55%, #eaa955 100%);
+  /* Acero cepillado: vetas horizontales finas sobre un degradado plateado. */
+  --alpha-steel:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(3, 25, 61, 0.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #f7f9fb 0%, #dfe5ec 36%, #b7c1cd 52%, #d4dbe3 72%, #eef1f5 100%);
+  --alpha-steel-hover:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0 1px, rgba(3, 25, 61, 0.035) 1px 2px, transparent 2px 3px),
+    linear-gradient(180deg, #ffffff 0%, #e9eef3 36%, #c4cdd8 52%, #dee4eb 72%, #f6f8fa 100%);
 
-  /* Grano fino (ruido SVG, sin imágenes externas). */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Grano del papel azul del logo (ruido SVG, sin imágenes externas). */
+  --alpha-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -28,7 +29,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-white text-navy antialiased;
   }
   h1,
   h2,
@@ -36,16 +37,8 @@
   h4 {
     @apply font-semibold tracking-tight;
   }
-  /* Títulos grandes en serif cálida, como una revista de decoración. */
-  h1,
-  h2,
-  .font-display {
-    font-family: var(--font-serif), Georgia, serif;
-    font-variation-settings: "SOFT" 100, "WONK" 0;
-    letter-spacing: -0.015em;
-  }
   ::selection {
-    background: rgba(255, 184, 102, 0.45);
+    background: rgba(122, 176, 240, 0.35);
   }
 }
 
@@ -56,11 +49,12 @@
 
   /* ---------- Botones ---------- */
 
-  /* Acción principal: miel cálida, redonda y con un brillo suave al pasar. */
+  /* Acción principal: placa de acero cepillado con texto azul y un destello
+     que la recorre al pasar el cursor. */
   .btn-primary {
-    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border border-brand-600/30 px-6 py-3 text-sm font-semibold text-ink transition focus:outline-none focus-visible:ring-2 focus-visible:ring-glow-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-60;
-    background-image: var(--honey);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 20px -8px rgba(214, 134, 47, 0.7);
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#9aa6b5] px-5 py-3 text-sm font-semibold text-navy shadow-steel transition focus:outline-none focus-visible:ring-2 focus-visible:ring-glow focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60;
+    background-image: var(--alpha-steel);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
   }
   .btn-primary::after {
     content: "";
@@ -68,197 +62,163 @@
     inset: 0 auto 0 0;
     width: 45%;
     z-index: -1;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
     transform: translateX(-120%) skewX(-20deg);
     pointer-events: none;
   }
   .btn-primary:hover:not(:disabled) {
-    background-image: var(--honey-hover);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 26px -8px rgba(232, 145, 58, 0.85);
+    background-image: var(--alpha-steel-hover);
   }
   @media (prefers-reduced-motion: no-preference) {
     .btn-primary:hover:not(:disabled)::after {
-      animation: glint 1s ease-out both;
+      animation: glint 0.9s ease-out both;
     }
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-cream;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-navy/15 bg-white px-5 py-3 text-sm font-semibold text-navy transition-colors hover:border-navy/30 hover:bg-light;
   }
-  /* Variante para la madera: contorno crema translúcido. */
+  /* Variante para superficies azules: contorno plateado translúcido. */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/35 bg-white/[0.06] px-6 py-3 text-sm font-semibold text-cream backdrop-blur transition-colors hover:border-cream/70 hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand-200/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-brand-200/60 hover:bg-white/10;
   }
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-ink-800;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-800;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-xs font-medium text-slatebrand;
+    @apply inline-flex items-center gap-1.5 rounded-full bg-light px-3 py-1 text-xs font-medium text-slatebrand;
   }
 
-  /* ---------- Miel y cerámica ---------- */
+  /* ---------- Acero ---------- */
 
-  /* Insignia de miel (descuentos, contador del carrito). */
-  .badge-honey {
-    @apply inline-flex items-center rounded-full border border-brand-600/25 px-2.5 py-0.5 text-xs font-bold text-ink;
-    background-image: var(--honey);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 8px -3px rgba(154, 90, 26, 0.55);
+  .bg-steel {
+    background-image: var(--alpha-steel);
   }
-  /* Ícono en "cerámica" crema, como los jarrones de la sala. */
-  .chip-ceramic {
-    background: radial-gradient(circle at 32% 26%, #ffffff 0%, #f6ede1 55%, #e9dbc8 100%);
+  /* Insignia de acero (descuentos, contador del carrito). */
+  .badge-steel {
+    @apply inline-flex items-center rounded-md border border-navy/15 px-2 py-0.5 text-xs font-extrabold text-navy;
+    background-image: var(--alpha-steel);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px -2px rgba(3, 25, 61, 0.45);
   }
-  /* Texto con brillo de miel, para resaltar palabras sobre la madera. */
-  .text-honey {
-    background: linear-gradient(180deg, #ffe4b5 0%, #f6c27a 45%, #e39a45 100%);
+  /* Texto con brillo de acero, para resaltar palabras sobre el azul. */
+  .text-steel {
+    background: linear-gradient(180deg, #ffffff 0%, #e3e8ef 40%, #9fabbb 58%, #dfe5ec 80%, #ffffff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    padding-bottom: 0.08em;
-    padding-right: 0.04em;
+    padding-bottom: 0.06em;
   }
   /* Etiqueta superior espaciada, como las letras del logo. */
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.28em];
+    @apply text-xs font-semibold uppercase tracking-[0.32em];
   }
-  /* Marca de sección: las tres franjas inclinadas del logo. */
+  /* Marca de sección: tres barras inclinadas que evocan las franjas del logo. */
   .alpha-bars {
     @apply inline-flex items-end gap-[3px];
   }
   .alpha-bars > i {
     @apply block h-[3px] -skew-x-[45deg] rounded-[1px];
-    background-image: var(--honey);
+    background-image: var(--alpha-steel);
   }
   .alpha-bars > i:nth-child(1) { width: 10px; }
   .alpha-bars > i:nth-child(2) { width: 16px; }
   .alpha-bars > i:nth-child(3) { width: 22px; }
-  /* Sobre fondos claros: de nogal a miel. */
+  /* Sobre fondos claros: barras en azul y acero oscuro. */
   .alpha-bars--ink > i {
-    background-image: linear-gradient(90deg, theme("colors.ink.800"), theme("colors.brand.500"));
+    background-image: linear-gradient(90deg, theme("colors.navy.DEFAULT"), theme("colors.brand.500"));
   }
 
-  /* ---------- Pared de listones de madera ---------- */
+  /* ---------- Superficie azul ALPHA ---------- */
 
-  .surface-wood {
-    background-color: #3a2618;
+  .surface-alpha {
+    background-color: theme("colors.navy.900");
     background-image:
-      /* luz cálida que baja desde el techo */
-      radial-gradient(110% 55% at 50% -8%, rgba(255, 186, 110, 0.34), transparent 62%),
-      /* sombra suave hacia abajo para que el texto se lea */
-      linear-gradient(180deg, rgba(30, 20, 13, var(--wood-shade-top, 0.18)) 0%, rgba(30, 20, 13, var(--wood-shade-bottom, 0.5)) 100%),
-      /* volumen de cada listón: borde iluminado, cuerpo y ranura oscura */
-      repeating-linear-gradient(90deg,
-        rgba(255, 220, 170, 0.1) 0 2px,
-        rgba(255, 220, 170, 0.03) 2px 8px,
-        rgba(20, 10, 4, 0.18) 8px 15px,
-        rgba(18, 9, 3, 0.75) 15px 20px),
-      /* tono de cada listón (como madera real, ninguno igual) */
-      repeating-linear-gradient(90deg,
-        #7a4a28 0 20px, #8a5631 20px 40px, #74462a 40px 60px,
-        #83522e 60px 80px, #6f4325 80px 100px, #865330 100px 120px);
+      radial-gradient(70% 90% at 50% 30%, rgba(18, 58, 112, 0.6), transparent 70%),
+      linear-gradient(180deg, rgba(1, 14, 38, 0) 60%, rgba(1, 14, 38, 0.55) 100%);
     color: #fff;
     isolation: isolate;
   }
-  /* Madera más en penumbra (encabezado, barras), para que nada compita con el texto. */
-  .surface-wood--deep {
-    --wood-shade-top: 0.66;
-    --wood-shade-bottom: 0.74;
-  }
-  .surface-wood::before {
+  .surface-alpha::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: var(--grain);
-    opacity: 0.14;
+    background-image: var(--alpha-grain);
+    opacity: 0.07;
     mix-blend-mode: overlay;
     pointer-events: none;
   }
 
-  /* Luz LED del techo (franja brillante arriba). */
-  .led-cove {
+  /* Línea de luz diagonal (/) con el panel apenas más claro detrás. */
+  .alpha-blade {
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 9rem;
-    background:
-      linear-gradient(180deg, rgba(255, 214, 160, 0.55) 0, rgba(255, 190, 120, 0.12) 2px, transparent 2px),
-      radial-gradient(70% 100% at 50% 0%, rgba(255, 190, 115, 0.28), transparent 75%);
-    pointer-events: none;
-  }
-  /* Aplique de pared vertical (la lámpara de la foto). */
-  .led-sconce {
-    position: absolute;
-    width: 4px;
-    border-radius: 9999px;
-    background: linear-gradient(180deg, rgba(255, 233, 200, 0.2), #ffe6bf 30%, #ffd59a 70%, rgba(255, 233, 200, 0.2));
-    box-shadow: 0 0 14px 4px rgba(255, 186, 110, 0.55), 0 0 60px 18px rgba(255, 170, 90, 0.22);
-    pointer-events: none;
-  }
-  .led-sconce::after {
-    /* cuerpo de la lámpara */
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 42%;
-    width: 14px;
-    height: 38px;
-    transform: translateX(-50%);
-    border-radius: 7px;
-    background: linear-gradient(90deg, #1a120c, #2e2118 50%, #1a120c);
-    box-shadow: 0 12px 18px -6px rgba(255, 186, 110, 0.6);
-  }
-  /* Luz que baña el borde de la pared. */
-  .led-edge {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(180deg, transparent, #ffd9a3 20%, #ffd9a3 80%, transparent);
-    box-shadow: 0 0 16px 4px rgba(255, 186, 110, 0.45);
-    pointer-events: none;
-  }
-
-  /* Tira LED horizontal (bajo el menú, bordes de franjas). */
-  .led-strip {
+    width: 160vmax;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 184, 102, 0.35) 15%, #ffd9a3 50%, rgba(255, 184, 102, 0.35) 85%, transparent);
-    box-shadow: 0 0 10px rgba(255, 170, 80, 0.6);
-  }
-
-  /* Estante flotante de madera con luz debajo: sello de la marca. */
-  .wood-shelf {
-    position: relative;
-    height: 14px;
-    border-radius: 3px;
-    background:
-      linear-gradient(180deg, rgba(255, 230, 190, 0.35) 0, rgba(255, 230, 190, 0) 3px),
-      linear-gradient(90deg, #5a3a22, #7a4f2e 30%, #6a4428 60%, #5a3a22);
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-  }
-  .wood-shelf::after {
-    content: "";
-    position: absolute;
-    left: 6%;
-    right: 6%;
-    top: 100%;
-    height: 70px;
-    background: radial-gradient(60% 100% at 50% 0%, rgba(255, 196, 120, 0.55), transparent 75%);
+    transform-origin: center;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    background: linear-gradient(90deg, transparent 0%, rgba(122, 176, 240, 0.15) 30%, rgba(185, 213, 250, 0.95) 50%, rgba(122, 176, 240, 0.15) 70%, transparent 100%);
+    box-shadow: 0 0 10px 1px rgba(122, 176, 240, 0.45);
     pointer-events: none;
   }
+  .alpha-blade::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 70vmax;
+    background: linear-gradient(0deg, rgba(122, 176, 240, 0.07), transparent 55%);
+  }
+  .alpha-blade--flip::before {
+    bottom: auto;
+    top: 1px;
+    background: linear-gradient(180deg, rgba(122, 176, 240, 0.07), transparent 55%);
+  }
+  /* El destello que recorre la línea de vez en cuando. */
+  .alpha-blade::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 120px;
+    height: 5px;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(214, 255, 255, 0.95), rgba(122, 176, 240, 0));
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .alpha-blade::after {
+      animation: blade-run 9s ease-in-out infinite;
+      animation-delay: var(--blade-delay, 0s);
+    }
+  }
 
-  /* Marco para fotos destacadas sobre la madera: paspartú crema y halo cálido. */
-  .frame-warm {
+  /* Línea de luz horizontal (bajo el menú, bordes de franjas). */
+  .alpha-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(122, 176, 240, 0.25) 20%, rgba(185, 213, 250, 0.85) 50%, rgba(122, 176, 240, 0.25) 80%, transparent);
+    box-shadow: 0 0 8px rgba(122, 176, 240, 0.45);
+  }
+
+  /* Marco de acero para fotos destacadas sobre el azul. */
+  .frame-steel {
     @apply relative overflow-hidden rounded-3xl;
     box-shadow:
-      0 0 0 5px #f4ece1,
-      0 0 0 6px rgba(30, 20, 13, 0.35),
-      0 0 70px -10px rgba(255, 176, 90, 0.55),
-      0 30px 50px -24px rgba(0, 0, 0, 0.75);
+      0 0 0 1px rgba(201, 209, 220, 0.55),
+      0 0 0 6px rgba(255, 255, 255, 0.04),
+      0 0 40px -10px rgba(122, 176, 240, 0.45),
+      0 30px 60px -24px rgba(0, 0, 0, 0.8);
   }
 }
 
 @keyframes glint {
   from { transform: translateX(-120%) skewX(-20deg); }
   to { transform: translateX(320%) skewX(-20deg); }
+}
+@keyframes blade-run {
+  0%, 70% { left: 0; opacity: 0; }
+  74% { opacity: 1; }
+  96% { opacity: 1; }
+  100% { left: calc(100% - 120px); opacity: 0; }
 }
 
 /* Ocultar scrollbar horizontal en carruseles */
@@ -275,17 +235,4 @@
   body:has(.sticky-buy-bar) footer {
     padding-bottom: 5rem;
   }
-}
-
-/* Placa del logo: filo crema fino, sombra de pared y halo de luz cálida. */
-.alpha-placa {
-  box-shadow:
-    0 0 0 1px rgba(255, 233, 200, 0.35),
-    0 10px 22px -10px rgba(0, 0, 0, 0.7);
-}
-.alpha-placa--glow {
-  box-shadow:
-    0 0 0 1px rgba(255, 233, 200, 0.35),
-    0 0 28px -4px rgba(255, 184, 102, 0.55),
-    0 12px 26px -12px rgba(0, 0, 0, 0.8);
 }

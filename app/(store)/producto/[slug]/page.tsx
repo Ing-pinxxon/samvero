@@ -125,7 +125,7 @@ export default async function ProductoPage({
           {product.category.name}
         </Link>
         <ChevronRight className="h-4 w-4" />
-        <span className="text-ink">{product.name}</span>
+        <span className="text-navy">{product.name}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-2">
@@ -141,7 +141,7 @@ export default async function ProductoPage({
           >
             {product.category.name}
           </Link>
-          <h1 className="product-title mt-2 text-3xl font-semibold text-ink">{product.name}</h1>
+          <h1 className="product-title mt-2 text-3xl font-bold text-navy">{product.name}</h1>
 
           <div className="mt-4">
             <PriceTag
@@ -150,7 +150,7 @@ export default async function ProductoPage({
               size="lg"
             />
             {season.campaign && onSale && (
-              <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-ink">
+              <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-navy">
                 <span className="season-dot" aria-hidden /> Precio de {season.campaign.name} hasta el {season.campaign.endsLabel}
               </p>
             )}
@@ -165,14 +165,14 @@ export default async function ProductoPage({
           </div>
 
           {/* Garantías */}
-          <ul className="mt-8 grid grid-cols-1 gap-3 rounded-2xl border border-ink/5 bg-light p-5 sm:grid-cols-3">
-            <li className="flex items-center gap-2 text-sm text-ink">
+          <ul className="mt-8 grid grid-cols-1 gap-3 rounded-2xl border border-navy/5 bg-light p-5 sm:grid-cols-3">
+            <li className="flex items-center gap-2 text-sm text-navy">
               <Truck className="h-5 w-5 text-brand" /> Envío a todo Colombia
             </li>
-            <li className="flex items-center gap-2 text-sm text-ink">
+            <li className="flex items-center gap-2 text-sm text-navy">
               <ShieldCheck className="h-5 w-5 text-brand" /> Compra segura
             </li>
-            <li className="flex items-center gap-2 text-sm text-ink">
+            <li className="flex items-center gap-2 text-sm text-navy">
               <BadgeCheck className="h-5 w-5 text-brand" /> Garantía incluida
             </li>
           </ul>
@@ -182,15 +182,15 @@ export default async function ProductoPage({
       {/* Ficha técnica */}
       {product.specs.length > 0 && (
         <section className="mt-14">
-          <h2 className="mb-5 text-2xl font-semibold text-ink">Ficha técnica</h2>
-          <div className="overflow-hidden rounded-2xl border border-ink/5 bg-white shadow-card">
-            <dl className="divide-y divide-ink/5">
+          <h2 className="mb-5 text-2xl font-bold text-navy">Ficha técnica</h2>
+          <div className="overflow-hidden rounded-2xl border border-navy/5 bg-white shadow-card">
+            <dl className="divide-y divide-navy/5">
               {product.specs.map((spec) => (
                 <div
                   key={spec.id}
                   className="grid grid-cols-1 gap-1 px-5 py-3.5 sm:grid-cols-3 sm:gap-4"
                 >
-                  <dt className="text-sm font-semibold text-ink">{spec.label}</dt>
+                  <dt className="text-sm font-semibold text-navy">{spec.label}</dt>
                   <dd className="text-sm text-slatebrand sm:col-span-2">
                     {spec.value}
                   </dd>
@@ -204,7 +204,7 @@ export default async function ProductoPage({
       {/* Relacionados */}
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="mb-6 text-2xl font-semibold text-ink">
+          <h2 className="mb-6 text-2xl font-bold text-navy">
             También te puede gustar
           </h2>
           <ProductGrid products={related} />

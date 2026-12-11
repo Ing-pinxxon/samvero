@@ -43,7 +43,7 @@ export default async function TiendaPage({
   return (
     <div className="container-page py-10">
       <header className="mb-6">
-        <h1 className="text-3xl font-semibold text-ink">
+        <h1 className="text-3xl font-bold text-navy">
           {activeCat ? activeCat.name : "Tienda"}
         </h1>
         <p className="mt-1 text-slatebrand">

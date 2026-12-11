@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Truck, ShieldCheck } from "lucide-react";
 import { clsx } from "clsx";
 import ProductImage from "../ProductImage";
-import WoodBackdrop from "../brand/WoodBackdrop";
+import AlphaBackdrop from "../brand/AlphaBackdrop";
 import Countdown from "./Countdown";
 import { MoonHalo, StarGlint, StringLights } from "./SeasonDecor";
 import { formatCop } from "@/lib/format";
@@ -31,9 +31,9 @@ function momentLabel(season: Season): string | null {
 
 /**
  * Portada de temporada (Halloween, Navidad y Black Friday) con el lenguaje de
- * ALPHA: pared de madera, luz cálida y un detalle de temporada (luna en
- * Halloween, alumbrado y estrella en Navidad). Al lado, la oferta real más
- * rebajada de la tienda, sobre un estante iluminado.
+ * ALPHA: el azul de la marca, acero y una sola luz de temporada (ámbar en
+ * Halloween, cálida en Navidad, eléctrica en Black Friday). Al lado, la oferta
+ * real más rebajada de la tienda.
  */
 export default function SeasonHero({
   season,
@@ -58,15 +58,15 @@ export default function SeasonHero({
 
   const title = halloween ? (
     <>
-      Precios de <span className="text-honey season-word italic">miedo</span>
+      Precios de <span className="text-steel season-word">miedo</span>
     </>
   ) : newYear ? (
     <>
-      Feliz <span className="text-honey season-word italic">Año Nuevo</span>
+      Feliz <span className="text-steel season-word">Año Nuevo</span>
     </>
   ) : (
     <>
-      Alumbra tu <span className="text-honey season-word italic">Navidad</span>
+      Alumbra tu <span className="text-steel season-word">Navidad</span>
     </>
   );
 
@@ -95,21 +95,23 @@ export default function SeasonHero({
   return (
     <section
       className={clsx(
-        "season-hero surface-wood relative overflow-hidden",
+        "season-hero surface-alpha relative overflow-hidden",
         halloween ? "season-hero--halloween" : "season-hero--navidad"
       )}
     >
-      <WoodBackdrop sconce={false} />
-      {/* Alumbrado colgado de lado a lado: cálido en Navidad, naranja y morado en Halloween */}
-      <StringLights className="absolute inset-x-0 top-0 -z-10 h-24 w-full sm:h-32" />
-      {halloween && (
-        <MoonHalo className="absolute -right-24 top-6 -z-10 h-72 w-72 lg:left-[41%] lg:right-auto lg:-top-4 lg:h-80 lg:w-80" />
+      <AlphaBackdrop />
+      {halloween ? (
+        <MoonHalo className="absolute -right-24 -top-24 -z-10 h-72 w-72 lg:left-[45%] lg:right-auto lg:-top-2 lg:h-80 lg:w-80" />
+      ) : (
+        <>
+          <StringLights className="absolute inset-x-0 top-0 -z-10 h-24 w-full sm:h-32" />
+        </>
       )}
 
       <div className="container-page relative grid items-center gap-12 pb-20 pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:pb-24 lg:pt-28">
         {!halloween && (
           // Estrella en el espacio libre entre el título y la oferta destacada
-          <StarGlint className="absolute -z-10 hidden h-40 w-40 lg:block lg:left-[47%] lg:top-[2%]" />
+          <StarGlint className="absolute -z-10 hidden h-40 w-40 lg:block lg:left-[44%] lg:top-[16%]" />
         )}
         <div className="animate-fade-in">
           <div className="flex flex-wrap items-center gap-3">
@@ -123,7 +125,7 @@ export default function SeasonHero({
               </span>
             )}
           </div>
-          <h1 className="mt-5 text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">{title}</h1>
+          <h1 className="mt-5 text-5xl font-bold leading-[1.02] sm:text-6xl lg:text-7xl">{title}</h1>
           <p className="mt-5 max-w-lg text-lg text-brand-100/80">{text}</p>
 
           {campaign && (
@@ -153,7 +155,6 @@ export default function SeasonHero({
 
         <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
           <Spotlight spotlight={spotlight} label={spotlightLabel(season, spotlight)} />
-          <div aria-hidden className="wood-shelf mx-auto mt-8 w-[92%]" />
         </div>
       </div>
     </section>
@@ -171,7 +172,7 @@ function spotlightLabel(season: Season, spotlight: HeroSpotlight): string {
 function Spotlight({ spotlight, label }: { spotlight: HeroSpotlight; label: string }) {
   if (!spotlight) {
     return (
-      <div className="frame-warm relative aspect-[4/3]">
+      <div className="frame-steel relative aspect-[4/3]">
         <ProductImage
           src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=80"
           alt="Productos ALPHA"
@@ -190,13 +191,13 @@ function Spotlight({ spotlight, label }: { spotlight: HeroSpotlight; label: stri
   return (
     <Link
       href={`/producto/${product.slug}`}
-      className="frame-warm group relative block bg-white text-ink"
+      className="frame-steel group relative block bg-white text-navy"
     >
-      <span className="absolute left-4 top-4 z-10 rounded-full bg-ink-950/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-100 shadow backdrop-blur">
+      <span className="absolute left-4 top-4 z-10 rounded-md bg-navy-950/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-100 shadow backdrop-blur">
         {label}
       </span>
       {discount && (
-        <span className="badge-honey absolute right-4 top-4 z-10 px-3 py-1.5 text-lg">-{discount}%</span>
+        <span className="badge-steel absolute right-4 top-4 z-10 px-3 py-1.5 text-lg">-{discount}%</span>
       )}
       <div className="relative aspect-[4/3] overflow-hidden bg-light">
         <ProductImage
@@ -208,11 +209,11 @@ function Spotlight({ spotlight, label }: { spotlight: HeroSpotlight; label: stri
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </div>
-      <div aria-hidden className="led-strip" />
+      <div aria-hidden className="alpha-rule" />
       <div className="space-y-2 p-5">
         <p className="line-clamp-2 font-semibold">{product.name}</p>
         <div className="flex flex-wrap items-baseline gap-2">
-          <span className="text-3xl font-extrabold text-ink">{formatCop(product.priceCop)}</span>
+          <span className="text-3xl font-extrabold text-navy">{formatCop(product.priceCop)}</span>
           {discount && product.compareAtPriceCop && (
             <span className="text-sm text-slatebrand line-through">{formatCop(product.compareAtPriceCop)}</span>
           )}

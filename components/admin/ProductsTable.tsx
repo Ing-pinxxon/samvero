@@ -41,8 +41,8 @@ export default function ProductsTable({ products }: { products: Row[] }) {
 
   if (products.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-ink/15 bg-white p-10 text-center">
-        <p className="font-semibold text-ink">Todavía no hay productos</p>
+      <div className="rounded-2xl border border-dashed border-navy/15 bg-white p-10 text-center">
+        <p className="font-semibold text-navy">Todavía no hay productos</p>
         <p className="mt-1 text-sm text-slatebrand">
           Crea tu primer producto para empezar a vender.
         </p>
@@ -54,10 +54,10 @@ export default function ProductsTable({ products }: { products: Row[] }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-ink/5 bg-white shadow-card">
+    <div className="overflow-hidden rounded-2xl border border-navy/5 bg-white shadow-card">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-ink/5 bg-light text-xs uppercase text-slatebrand">
+          <thead className="border-b border-navy/5 bg-light text-xs uppercase text-slatebrand">
             <tr>
               <th className="px-4 py-3 font-semibold">Producto</th>
               <th className="px-4 py-3 font-semibold">Categoría</th>
@@ -67,7 +67,7 @@ export default function ProductsTable({ products }: { products: Row[] }) {
               <th className="px-4 py-3 text-right font-semibold">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink/5">
+          <tbody className="divide-y divide-navy/5">
             {products.map((p) => (
               <tr key={p.id} className="hover:bg-light/50">
                 <td className="px-4 py-3">
@@ -82,7 +82,7 @@ export default function ProductsTable({ products }: { products: Row[] }) {
                       />
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-medium text-ink">{p.name}</span>
+                      <span className="font-medium text-navy">{p.name}</span>
                       {p.featured && (
                         <Star className="h-4 w-4 fill-brand text-brand" />
                       )}
@@ -90,7 +90,7 @@ export default function ProductsTable({ products }: { products: Row[] }) {
                   </div>
                 </td>
                 <td className="px-4 py-3 text-slatebrand">{p.categoryName}</td>
-                <td className="px-4 py-3 font-semibold text-ink">
+                <td className="px-4 py-3 font-semibold text-navy">
                   {formatCop(p.priceCop)}
                 </td>
                 <td className="px-4 py-3 text-slatebrand">{p.stock}</td>
@@ -99,7 +99,7 @@ export default function ProductsTable({ products }: { products: Row[] }) {
                     className={
                       p.active
                         ? "rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700"
-                        : "rounded-full bg-ink/10 px-2.5 py-1 text-xs font-semibold text-slatebrand"
+                        : "rounded-full bg-navy/10 px-2.5 py-1 text-xs font-semibold text-slatebrand"
                     }
                   >
                     {p.active ? "Activo" : "Inactivo"}
@@ -110,7 +110,7 @@ export default function ProductsTable({ products }: { products: Row[] }) {
                     <Link
                       href={`/admin/productos/${p.id}`}
                       aria-label="Editar"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-light hover:text-brand"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-navy hover:bg-light hover:text-brand"
                     >
                       <Pencil className="h-4 w-4" />
                     </Link>
@@ -118,7 +118,7 @@ export default function ProductsTable({ products }: { products: Row[] }) {
                       onClick={() => handleDelete(p.id, p.name)}
                       disabled={deletingId === p.id}
                       aria-label="Eliminar"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-brand/10 hover:text-brand disabled:opacity-50"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-navy hover:bg-brand/10 hover:text-brand disabled:opacity-50"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

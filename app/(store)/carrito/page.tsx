@@ -34,8 +34,8 @@ export default function CarritoPage() {
   if (items.length === 0) {
     return (
       <div className="container-page flex flex-col items-center py-24 text-center">
-        <ShoppingBag className="h-16 w-16 text-ink/20" />
-        <h1 className="mt-4 text-2xl font-semibold text-ink">Tu carrito está vacío</h1>
+        <ShoppingBag className="h-16 w-16 text-navy/20" />
+        <h1 className="mt-4 text-2xl font-bold text-navy">Tu carrito está vacío</h1>
         <p className="mt-2 text-slatebrand">
           Descubre nuestros productos y encuentra justo lo que necesitas.
         </p>
@@ -48,11 +48,11 @@ export default function CarritoPage() {
 
   return (
     <div className="container-page py-10">
-      <h1 className="text-3xl font-semibold text-ink">Tu carrito</h1>
+      <h1 className="text-3xl font-bold text-navy">Tu carrito</h1>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
         {/* Lista */}
-        <div className="divide-y divide-ink/5 rounded-2xl border border-ink/5 bg-white">
+        <div className="divide-y divide-navy/5 rounded-2xl border border-navy/5 bg-white">
           {items.map((item) => (
             <div key={item.id} className="flex gap-4 p-4 sm:p-5">
               <Link
@@ -71,7 +71,7 @@ export default function CarritoPage() {
                 <div className="flex items-start justify-between gap-3">
                   <Link
                     href={`/producto/${item.slug}`}
-                    className="font-semibold text-ink hover:text-brand"
+                    className="font-semibold text-navy hover:text-brand"
                   >
                     {item.name}
                   </Link>
@@ -87,11 +87,11 @@ export default function CarritoPage() {
                   {formatCop(item.priceCop)} c/u
                 </p>
                 <div className="mt-auto flex items-center justify-between pt-3">
-                  <div className="inline-flex items-center rounded-lg border border-ink/10">
+                  <div className="inline-flex items-center rounded-lg border border-navy/10">
                     <button
                       onClick={() => setQuantity(item.id, item.quantity - 1)}
                       aria-label="Restar"
-                      className="inline-flex h-9 w-9 items-center justify-center text-ink hover:text-brand"
+                      className="inline-flex h-9 w-9 items-center justify-center text-navy hover:text-brand"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
@@ -101,12 +101,12 @@ export default function CarritoPage() {
                     <button
                       onClick={() => setQuantity(item.id, item.quantity + 1)}
                       aria-label="Sumar"
-                      className="inline-flex h-9 w-9 items-center justify-center text-ink hover:text-brand"
+                      className="inline-flex h-9 w-9 items-center justify-center text-navy hover:text-brand"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <p className="font-bold text-ink">
+                  <p className="font-bold text-navy">
                     {formatCop(item.priceCop * item.quantity)}
                   </p>
                 </div>
@@ -130,21 +130,21 @@ export default function CarritoPage() {
         </div>
 
         {/* Resumen */}
-        <aside className="h-fit rounded-2xl border border-ink/5 bg-white p-6 shadow-card lg:sticky lg:top-24">
-          <h2 className="text-lg font-semibold text-ink">Resumen del pedido</h2>
+        <aside className="h-fit rounded-2xl border border-navy/5 bg-white p-6 shadow-card lg:sticky lg:top-24">
+          <h2 className="text-lg font-bold text-navy">Resumen del pedido</h2>
           <div className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between text-slatebrand">
               <span>Subtotal</span>
-              <span className="font-medium text-ink">{formatCop(subtotal)}</span>
+              <span className="font-medium text-navy">{formatCop(subtotal)}</span>
             </div>
             <div className="flex justify-between text-slatebrand">
               <span>Envío</span>
               <span>Se coordina por WhatsApp</span>
             </div>
           </div>
-          <div className="mt-4 flex justify-between border-t border-ink/5 pt-4">
-            <span className="font-semibold text-ink">Total</span>
-            <span className="text-xl font-bold text-ink">
+          <div className="mt-4 flex justify-between border-t border-navy/5 pt-4">
+            <span className="font-semibold text-navy">Total</span>
+            <span className="text-xl font-bold text-navy">
               {formatCop(subtotal)}
             </span>
           </div>

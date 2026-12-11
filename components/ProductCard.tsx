@@ -15,7 +15,7 @@ export default function ProductCard({ product }: { product: ProductWithRelations
     discount && product.compareAtPriceCop ? product.compareAtPriceCop - product.priceCop : null;
 
   return (
-    <div className="product-card group relative flex flex-col overflow-hidden rounded-2xl border border-ink/[0.06] bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-cardHover">
+    <div className="product-card group relative flex flex-col overflow-hidden rounded-2xl border border-navy/5 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-cardHover">
       <Link
         href={`/producto/${product.slug}`}
         className="relative block aspect-square overflow-hidden bg-light"
@@ -30,27 +30,27 @@ export default function ProductCard({ product }: { product: ProductWithRelations
         {/* Etiquetas estilo Temu: cada una depende de un dato real del panel */}
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1">
           {discount && (
-            <span className="discount-badge badge-honey px-2.5 py-1">
+            <span className="discount-badge badge-steel px-2.5 py-1">
               -{discount}%
             </span>
           )}
           {soldOut && (
-            <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-bold text-cream shadow">
+            <span className="rounded-md bg-navy px-2.5 py-1 text-xs font-bold text-white shadow">
               Agotado
             </span>
           )}
           {lowStock && (
-            <span className="rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow">
+            <span className="rounded-md bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow">
               ¡Solo quedan {product.stock}!
             </span>
           )}
           {isNewProduct(product.createdAt) && (
-            <span className="rounded-full bg-alpha px-2.5 py-1 text-xs font-bold text-white shadow">
+            <span className="rounded-md bg-navy px-2.5 py-1 text-xs font-bold text-white shadow">
               Nuevo
             </span>
           )}
           {product.featured && (
-            <span className="rounded-full border border-brand-200/40 bg-ink-800 px-2.5 py-1 text-xs font-bold text-brand-100 shadow">
+            <span className="rounded-md border border-brand-200/40 bg-navy-800 px-2.5 py-1 text-xs font-bold text-brand-100 shadow">
               Destacado
             </span>
           )}
@@ -62,7 +62,7 @@ export default function ProductCard({ product }: { product: ProductWithRelations
           {product.category.name}
         </span>
         <Link href={`/producto/${product.slug}`} className="flex-1">
-          <h3 className="line-clamp-2 text-sm font-semibold text-ink transition-colors group-hover:text-ink-600">
+          <h3 className="line-clamp-2 text-sm font-semibold text-navy transition-colors group-hover:text-navy-600">
             {product.name}
           </h3>
         </Link>
@@ -84,7 +84,7 @@ export default function ProductCard({ product }: { product: ProductWithRelations
           />
         </div>
         {savings && (
-          <p className="text-xs font-bold text-olive-600">Ahorras {formatCop(savings)}</p>
+          <p className="text-xs font-bold text-emerald-700">Ahorras {formatCop(savings)}</p>
         )}
       </div>
     </div>

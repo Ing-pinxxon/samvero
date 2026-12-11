@@ -25,11 +25,11 @@ export default function StickyBuyBar({
   const onSale = compareAtPriceCop !== null && compareAtPriceCop > product.priceCop;
 
   return (
-    <div className="sticky-buy-bar fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(3,25,61,0.3)] backdrop-blur lg:hidden">
+    <div className="sticky-buy-bar fixed inset-x-0 bottom-0 z-30 border-t border-navy/10 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(3,25,61,0.3)] backdrop-blur lg:hidden">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] text-slatebrand">{soldOut ? "Agotado" : "Precio"}</p>
-          <p className="truncate font-extrabold text-ink">
+          <p className="truncate font-extrabold text-navy">
             <span>{formatCop(product.priceCop)}</span>
             {onSale && (
               <span className="ml-1.5 text-xs font-medium text-slatebrand line-through">

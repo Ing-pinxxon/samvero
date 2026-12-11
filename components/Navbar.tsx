@@ -29,11 +29,11 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
   useEffect(() => setMobileOpen(false), [pathname]);
 
   return (
-    <header className="site-header surface-wood surface-wood--deep sticky top-0 z-40 text-white">
+    <header className="site-header sticky top-0 z-40 bg-navy-950/95 text-white backdrop-blur">
       <div className="container-page">
-        <div className="flex h-[4.5rem] items-center gap-4 lg:h-24">
+        <div className="flex h-16 items-center gap-4 lg:h-20">
           <Link href="/" aria-label="ALPHA inicio" className="site-logo relative shrink-0">
-            <AlphaLogo priority className="h-12 lg:h-[4.25rem]" sizes="(max-width: 1024px) 70px, 100px" />
+            <AlphaLogo priority className="h-11 lg:h-14" sizes="(max-width: 1024px) 68px, 88px" />
           </Link>
 
           {/* Buscador (desktop) */}
@@ -54,7 +54,7 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
                 >
                   {l.label}
                   {active && (
-                    <span aria-hidden className="led-strip absolute inset-x-3 -bottom-0.5" />
+                    <span aria-hidden className="alpha-rule absolute inset-x-3 -bottom-0.5" />
                   )}
                 </Link>
               );
@@ -66,11 +66,11 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
             type="button"
             onClick={openCart}
             aria-label="Abrir carrito"
-            className="relative ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 bg-white/[0.06] text-cream transition-colors hover:border-glow-300/60 hover:bg-white/10 lg:ml-0"
+            className="relative ml-auto inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white transition-colors hover:border-brand-200/50 hover:bg-white/10 lg:ml-0"
           >
             <ShoppingCart className="h-5 w-5" />
             {mounted && count > 0 && (
-              <span className="badge-honey absolute -right-1.5 -top-1.5 h-5 min-w-5 justify-center px-1 text-[11px]">
+              <span className="badge-steel absolute -right-1.5 -top-1.5 h-5 min-w-5 justify-center px-1 text-[11px]">
                 {count}
               </span>
             )}
@@ -82,7 +82,7 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Menú"
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 bg-white/[0.06] text-cream lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -105,12 +105,12 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
         </nav>
       </div>
 
-      {/* Tira LED cálida bajo el menú, como la luz de un estante */}
-      <div aria-hidden className="led-strip" />
+      {/* Línea de luz bajo el menú: firma de la marca */}
+      <div aria-hidden className="alpha-rule" />
 
       {/* Menú móvil */}
       {mobileOpen && (
-        <div className="border-b border-white/10 bg-ink-950/95 lg:hidden">
+        <div className="border-b border-white/10 bg-navy-950 lg:hidden">
           <div className="container-page space-y-4 py-4">
             <SearchBox
               tone="dark"

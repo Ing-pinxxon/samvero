@@ -52,7 +52,7 @@ export default async function EditarProductoPage({
       >
         <ArrowLeft className="h-4 w-4" /> Volver a productos
       </Link>
-      <h1 className="mb-6 text-2xl font-semibold text-ink">Editar producto</h1>
+      <h1 className="mb-6 text-2xl font-bold text-navy">Editar producto</h1>
       <ProductForm categories={categories} initial={initial} />
     </div>
   );

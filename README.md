@@ -8,7 +8,7 @@ gestionar productos y categorías.
 ## Stack
 
 - **Next.js 14** (App Router) + **TypeScript**
-- **Tailwind CSS** (tema de marca ALPHA: madera, luz cálida y miel; fuentes Fraunces + Poppins — ver [Identidad de marca](#identidad-de-marca-alpha))
+- **Tailwind CSS** (tema de marca ALPHA: azul `#03193D` + acero cepillado, fuente Poppins — ver [Identidad de marca](#identidad-de-marca-alpha))
 - **Prisma ORM + PostgreSQL** (Vercel Postgres / Neon)
 - **Zustand** (carrito con persistencia en el navegador)
 - **jose** (sesión de admin en cookie httpOnly) + `bcryptjs`
@@ -83,7 +83,7 @@ Ya viene optimizado para buscadores:
 - **Datos estructurados JSON-LD**: `Store` y `WebSite` (con caja de búsqueda) en
   todo el sitio, y `Product` (precio, disponibilidad, marca) + `BreadcrumbList`
   en las fichas de producto → habilita resultados enriquecidos en Google.
-- **`manifest.webmanifest`** + favicon (`icon.png`) y `theme-color` de marca.
+- **`manifest.webmanifest`** + favicon (`icon.svg`) y `theme-color` de marca.
 - Panel `/admin` marcado como `noindex`.
 
 > **Importante para producción:** define `NEXT_PUBLIC_SITE_URL` en Vercel con la
@@ -108,35 +108,27 @@ Ya viene optimizado para buscadores:
 
 ## Identidad de marca ALPHA
 
-Estilo **"hogar cálido"**, inspirado en una sala con pared de listones de
-madera y luz LED cálida: amigable, acogedor y fácil de recordar. El logo azul
-original (`public/brand/alpha-original.jpg`) cuelga en esa pared como una placa
-retroiluminada.
+Todo sale del logo (`public/brand/alpha-original.jpg`): un triángulo de acero
+cepillado sobre azul profundo, cruzado por líneas de luz diagonales.
 
 | Elemento | Dónde vive | Uso |
 | --- | --- | --- |
-| **Logo (placa)** | `public/brand/alpha-placa.jpg` → `components/brand/AlphaLogo.tsx` | El logo azul original recortado como placa, con esquinas suaves y halo cálido. |
+| **Logo** | `public/brand/alpha-logo.png` → `components/brand/AlphaLogo.tsx` | La imagen original con el fondo retirado. Siempre sobre azul. |
 | **Íconos** | `app/icon.png`, `app/apple-icon.png`, `public/brand/icon-*.png` | Solo el triángulo, sobre azul. |
 | **Imagen al compartir** | `app/opengraph-image.jpg` | WhatsApp, Facebook, Google. |
-| **Madera** | `ink` (nogal `#2B1D14`, `950` `#1E140D`) + `.surface-wood` (`--deep` para barras) | Encabezado, portada, franjas, pie, carteles de ofertas. Textos oscuros. |
-| **Paredes** | `paper` (`#FBF8F3`), `cream` (`#F4ECE1`) | Fondo del catálogo y de las fichas: las fotos lucen. |
-| **Miel** | `brand` (`#9A5A1A` sobre claro, `100–300` sobre madera) + `.btn-primary`, `.badge-honey`, `.text-honey` | Botones de compra, insignias de descuento, palabras destacadas. |
-| **Luz cálida** | `glow` (`#FFB866`) + `.led-cove`, `.led-sconce`, `.led-strip`, `WoodBackdrop` | Luz del techo, aplique de pared, tira bajo el menú. Solo detalles. |
-| **Estante flotante** | `.wood-shelf` | Sello de la marca: bajo la foto de portada y bajo la placa del logo. |
-| **Cerámica / oliva** | `.chip-ceramic`, `olive` (`#5B6B2F`) | Íconos de beneficios; texto "Ahorras". |
-| **Azul ALPHA** | `alpha` (`#0A2C59`) | Solo en la placa del logo y la etiqueta "Nuevo". |
+| **Azul ALPHA** | `navy` (`#03193D`, `800` `#0A2C59`, `950` `#010E26`) | Encabezado, portada, franjas, pie, textos. |
+| **Acero** | `brand` (`#4E5D73` sobre claro, `100–300` sobre azul) + `.btn-primary`, `.badge-steel`, `.bg-steel`, `.text-steel` | Botones de compra, insignias de descuento, palabras destacadas. |
+| **Luz eléctrica** | `glow` (`#7AB0F0`) + `.alpha-blade`, `.alpha-rule`, `AlphaBackdrop` | Líneas diagonales a 45°, línea bajo el menú. Solo detalles. |
 | **Franjas** | `.alpha-bars` (`--ink` sobre claro) | Separadores y etiquetas de sección. |
 
-Reglas: la acción siempre es miel; la madera es la superficie; la luz es un
-detalle, nunca un fondo. Títulos grandes en serif cálida (**Fraunces**, con la
-palabra clave en cursiva miel); textos, precios y botones en **Poppins**;
-etiquetas en mayúsculas espaciadas (`.eyebrow`).
+Reglas: la acción siempre es acero; el azul es la superficie; la luz es un
+detalle, nunca un fondo. Títulos en Poppins; etiquetas en mayúsculas espaciadas
+(`.eyebrow`), como las letras del logo.
 
 **Temporadas** (`lib/season.ts` + `app/seasons.css` + `components/promo/SeasonHero.tsx`):
-mismas fechas y ofertas de siempre, como una sala decorada: alumbrado cálido
-con algunos bombillos rojos y verdes y una estrella en Navidad; bombillos
-naranja y morados con luna llena en Halloween; nogal casi negro con letras de
-miel en Black Friday.
+mismas fechas y ofertas de siempre, pero ALPHA no se disfraza: solo cambia el
+color de la luz — ámbar en Halloween, cálida en Navidad (alumbrado fino y un
+destello), eléctrica sobre negro en Black Friday.
 
 ## Despliegue
 

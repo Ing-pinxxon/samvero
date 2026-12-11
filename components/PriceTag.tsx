@@ -22,8 +22,8 @@ export default function PriceTag({
       <span
         className={clsx(
           "font-bold",
-          // El precio va en nogal oscuro; rebajado, más grande y con insignia de miel.
-          "text-ink",
+          // El precio va siempre en azul ALPHA; rebajado, más grande y con insignia de acero.
+          "text-navy",
           size === "lg" ? (onSale ? "text-4xl font-extrabold" : "text-3xl") : "text-lg"
         )}
       >
@@ -40,11 +40,11 @@ export default function PriceTag({
             {formatCop(compareAtPriceCop)}
           </span>
           {size === "lg" ? (
-            <span className="rounded-full bg-olive/10 px-3 py-1 text-sm font-bold text-olive-600">
+            <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700">
               Ahorras {formatCop(compareAtPriceCop - priceCop)} (-{discount}%)
             </span>
           ) : (
-            <span className="badge-honey">
+            <span className="badge-steel">
               -{discount}%
             </span>
           )}
