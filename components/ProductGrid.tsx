@@ -8,8 +8,8 @@ export default function ProductGrid({
 }) {
   if (products.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-navy/15 bg-light py-16 text-center">
-        <p className="text-lg font-semibold text-navy">No hay productos aquí todavía</p>
+      <div className="rounded-2xl border border-dashed border-ink/15 bg-light py-16 text-center">
+        <p className="text-lg font-semibold text-ink">No hay productos aquí todavía</p>
         <p className="mt-1 text-sm text-slatebrand">
           Vuelve pronto, estamos agregando novedades.
         </p>

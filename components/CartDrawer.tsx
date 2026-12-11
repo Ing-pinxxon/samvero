@@ -35,7 +35,7 @@ export default function CartDrawer() {
       {/* Overlay */}
       <div
         onClick={closeCart}
-        className={`fixed inset-0 z-50 bg-navy/50 transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 bg-ink/50 transition-opacity duration-300 ${
           isOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!isOpen}
@@ -50,14 +50,14 @@ export default function CartDrawer() {
         role="dialog"
         aria-label="Carrito de compras"
       >
-        <div className="flex items-center justify-between border-b border-navy/5 px-5 py-4">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-navy">
+        <div className="flex items-center justify-between border-b border-ink/5 px-5 py-4">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-ink">
             <ShoppingBag className="h-5 w-5 text-brand" /> Tu carrito
           </h2>
           <button
             onClick={closeCart}
             aria-label="Cerrar carrito"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-navy hover:bg-light"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-light"
           >
             <X className="h-5 w-5" />
           </button>
@@ -65,8 +65,8 @@ export default function CartDrawer() {
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-            <ShoppingBag className="h-12 w-12 text-navy/20" />
-            <p className="text-lg font-semibold text-navy">Tu carrito está vacío</p>
+            <ShoppingBag className="h-12 w-12 text-ink/20" />
+            <p className="text-lg font-semibold text-ink">Tu carrito está vacío</p>
             <p className="text-sm text-slatebrand">
               Explora nuestros productos y agrégalos aquí.
             </p>
@@ -95,7 +95,7 @@ export default function CartDrawer() {
                     </Link>
                     <div className="flex flex-1 flex-col">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="line-clamp-2 text-sm font-semibold text-navy">
+                        <p className="line-clamp-2 text-sm font-semibold text-ink">
                           {item.name}
                         </p>
                         <button
@@ -106,15 +106,15 @@ export default function CartDrawer() {
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      <p className="text-sm font-bold text-navy">
+                      <p className="text-sm font-bold text-ink">
                         {formatCop(item.priceCop)}
                       </p>
                       <div className="mt-auto flex items-center gap-2">
-                        <div className="inline-flex items-center rounded-lg border border-navy/10">
+                        <div className="inline-flex items-center rounded-lg border border-ink/10">
                           <button
                             onClick={() => setQuantity(item.id, item.quantity - 1)}
                             aria-label="Restar"
-                            className="inline-flex h-8 w-8 items-center justify-center text-navy hover:text-brand"
+                            className="inline-flex h-8 w-8 items-center justify-center text-ink hover:text-brand"
                           >
                             <Minus className="h-4 w-4" />
                           </button>
@@ -124,7 +124,7 @@ export default function CartDrawer() {
                           <button
                             onClick={() => setQuantity(item.id, item.quantity + 1)}
                             aria-label="Sumar"
-                            className="inline-flex h-8 w-8 items-center justify-center text-navy hover:text-brand"
+                            className="inline-flex h-8 w-8 items-center justify-center text-ink hover:text-brand"
                           >
                             <Plus className="h-4 w-4" />
                           </button>
@@ -142,10 +142,10 @@ export default function CartDrawer() {
               </button>
             </div>
 
-            <div className="border-t border-navy/5 px-5 py-4">
+            <div className="border-t border-ink/5 px-5 py-4">
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-sm text-slatebrand">Subtotal</span>
-                <span className="text-xl font-bold text-navy">
+                <span className="text-xl font-bold text-ink">
                   {formatCop(subtotal)}
                 </span>
               </div>

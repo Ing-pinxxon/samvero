@@ -59,8 +59,8 @@ export default function ShopFilters({
           className={clsx(
             "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors",
             !activeCategory
-              ? "bg-navy text-white"
-              : "bg-light text-navy hover:bg-navy/10"
+              ? "bg-ink text-white"
+              : "bg-light text-ink hover:bg-ink/10"
           )}
         >
           Todas
@@ -72,8 +72,8 @@ export default function ShopFilters({
             className={clsx(
               "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors",
               activeCategory === c.slug
-                ? "bg-navy text-white"
-                : "bg-light text-navy hover:bg-navy/10"
+                ? "bg-ink text-white"
+                : "bg-light text-ink hover:bg-ink/10"
             )}
           >
             {c.name}
@@ -89,7 +89,7 @@ export default function ShopFilters({
           id="sort"
           value={currentSort}
           onChange={(e) => onSortChange(e.target.value)}
-          className="rounded-xl border border-navy/10 bg-white px-3 py-2 text-sm font-medium text-navy outline-none focus:border-brand"
+          className="rounded-xl border border-ink/10 bg-white px-3 py-2 text-sm font-medium text-ink outline-none focus:border-brand"
         >
           {sorts.map((s) => (
             <option key={s.value} value={s.value}>

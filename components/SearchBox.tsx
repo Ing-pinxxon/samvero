@@ -23,7 +23,7 @@ export default function SearchBox({
 }: {
   className?: string;
   placeholder?: string;
-  /** "dark": para el encabezado azul de ALPHA. */
+  /** "dark": para el encabezado de madera de ALPHA. */
   tone?: "light" | "dark";
   /** Se llama tras navegar (útil para cerrar el menú móvil). */
   onNavigate?: () => void;
@@ -139,10 +139,10 @@ export default function SearchBox({
           aria-controls="search-suggestions"
           aria-autocomplete="list"
           className={clsx(
-            "w-full rounded-xl border py-2.5 pl-10 pr-9 text-sm outline-none transition",
+            "w-full rounded-full border py-2.5 pl-10 pr-9 text-sm outline-none transition",
             tone === "dark"
-              ? "border-white/15 bg-white/[0.07] text-white placeholder:text-brand-200/70 focus:border-glow/70 focus:bg-white/10 focus:shadow-glow"
-              : "border-navy/10 bg-light text-navy focus:border-brand focus:bg-white"
+              ? "border-cream/15 bg-ink-950/45 text-cream placeholder:text-brand-200/70 focus:border-glow/70 focus:bg-ink-950/60 focus:shadow-glow"
+              : "border-ink/10 bg-cream/60 text-ink focus:border-brand-400 focus:bg-white"
           )}
         />
         {loading && (
@@ -156,7 +156,7 @@ export default function SearchBox({
       </form>
 
       {showDropdown && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-navy/10 bg-white shadow-lg">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-ink/10 bg-white shadow-lg">
           {results.length > 0 ? (
             <ul
               id="search-suggestions"
@@ -184,7 +184,7 @@ export default function SearchBox({
                       />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-navy">
+                      <span className="block truncate text-sm font-medium text-ink">
                         {r.name}
                       </span>
                       <span className="block text-xs font-semibold text-brand">
@@ -198,7 +198,7 @@ export default function SearchBox({
                 <button
                   type="button"
                   onClick={goToShop}
-                  className="w-full border-t border-navy/5 px-3 py-2.5 text-center text-sm font-medium text-navy hover:bg-light"
+                  className="w-full border-t border-ink/5 px-3 py-2.5 text-center text-sm font-medium text-ink hover:bg-light"
                 >
                   Ver todos los resultados para &quot;{trimmed}&quot;
                 </button>

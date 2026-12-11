@@ -24,7 +24,7 @@ export default function ContactoPage() {
   return (
     <div className="container-page py-14">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-bold text-navy sm:text-4xl">
+        <h1 className="text-3xl font-semibold text-ink sm:text-4xl">
           Estamos para ayudarte
         </h1>
         <p className="mt-3 text-slatebrand">
@@ -46,17 +46,17 @@ export default function ContactoPage() {
           const isInstagram = title === "Instagram";
           const body = (
             <>
-              <span className="bg-steel inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy/10 text-navy shadow-steel">
+              <span className="chip-ceramic inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink/10 text-ink shadow-soft">
                 <Icon className="h-6 w-6" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-navy">{title}</p>
+                <p className="text-sm font-semibold text-ink">{title}</p>
                 <p className="text-sm text-slatebrand">{value}</p>
               </div>
             </>
           );
           const cls =
-            "flex items-center gap-4 rounded-2xl border border-navy/5 bg-white p-5 shadow-card transition-shadow";
+            "flex items-center gap-4 rounded-2xl border border-ink/5 bg-white p-5 shadow-card transition-shadow";
           return isInstagram ? (
             <a
               key={title}

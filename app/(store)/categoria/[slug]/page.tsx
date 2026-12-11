@@ -74,7 +74,7 @@ export default async function CategoriaPage({
         <p className="text-sm font-medium uppercase tracking-wide text-brand">
           Categoría
         </p>
-        <h1 className="mt-1 text-3xl font-bold text-navy">{category.name}</h1>
+        <h1 className="mt-1 text-3xl font-semibold text-ink">{category.name}</h1>
         {category.tagline && (
           <p className="mt-1 text-slatebrand">{category.tagline}</p>
         )}

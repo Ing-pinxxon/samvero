@@ -8,57 +8,68 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Paleta de marca ALPHA (tomada del logo: azul profundo + acero cepillado)
-        navy: {
-          DEFAULT: "#03193D", // azul ALPHA: fondo del logo y color de texto principal
-          50: "#EEF2F8",
-          100: "#D5DEEC",
-          600: "#1A4A86",
-          700: "#123A70",
-          800: "#0A2C59", // azul iluminado (centro del logo)
-          900: "#03193D",
-          950: "#010E26", // azul noche (bordes del logo)
+        // Paleta ALPHA "hogar cálido": paredes de listones de madera con luz
+        // cálida, paredes crema, plantas y el azul del logo.
+        // ink: nogal/espresso. Color de texto principal y de las superficies oscuras.
+        ink: {
+          DEFAULT: "#2B1D14",
+          50: "#F7F1EA",
+          100: "#EADFD2",
+          600: "#6B4A33",
+          700: "#4E3524",
+          800: "#3A2618", // nogal
+          900: "#2B1D14", // espresso
+          950: "#1E140D", // madera en sombra
         },
-        // Acero: color de acción. DEFAULT es acero oscuro legible sobre fondos
-        // claros; 100-300 son la plata para usar sobre el azul.
+        // Miel: color de acción (botones, descuentos). DEFAULT es legible
+        // sobre crema; 100-300 son los tonos claros para usar sobre madera.
         brand: {
-          DEFAULT: "#4E5D73",
-          50: "#F3F5F8",
-          100: "#E3E8EF",
-          200: "#C9D1DC",
-          300: "#AAB5C4",
-          400: "#8592A5",
-          500: "#66748A",
-          600: "#4E5D73",
-          700: "#3B475A",
-          800: "#2A3343",
+          DEFAULT: "#9A5A1A",
+          50: "#FDF6EC",
+          100: "#FBEBD3",
+          200: "#F5D7AA",
+          300: "#EFBE7A",
+          400: "#E6A04E",
+          500: "#D4862F",
+          600: "#B06D22",
+          700: "#8C541A",
+          800: "#6A3F14",
         },
-        // Luz eléctrica de las líneas diagonales del logo (solo detalles y foco)
+        // Luz cálida de las tiras LED (solo detalles y foco)
         glow: {
-          DEFAULT: "#7AB0F0",
-          300: "#B9D5FA",
-          500: "#4E8AD2",
+          DEFAULT: "#FFB866",
+          300: "#FFD9A3",
+          500: "#E8913A",
         },
-        light: "#F1F4F8",
-        slatebrand: "#5A6880",
-        // Acentos de temporada (sobrios, solo para luces y detalles)
-        ember: "#F2A541", // Halloween: luz de luna ámbar
-        champagne: "#EBD9A8", // Navidad: luz cálida del alumbrado
+        // Azul ALPHA: el del logo. Se usa con mesura (placa del logo, "Nuevo").
+        alpha: {
+          DEFAULT: "#0A2C59",
+          900: "#03193D",
+        },
+        olive: { DEFAULT: "#5B6B2F", 600: "#4A5826" }, // las plantas
+        cream: "#F4ECE1", // pared
+        paper: "#FBF8F3", // fondo general
+        light: "#F4ECE1",
+        slatebrand: "#7A685A",
+        // Acentos de temporada (solo luces y detalles)
+        ember: "#F08A3C", // Halloween
+        champagne: "#FFE7BE", // Navidad: luz de alumbrado
       },
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        display: ["var(--font-serif)", "Georgia", "serif"],
       },
       boxShadow: {
-        card: "0 4px 20px -6px rgba(3, 25, 61, 0.14)",
-        cardHover: "0 14px 32px -10px rgba(3, 25, 61, 0.30)",
-        steel: "inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(3,25,61,0.18), 0 1px 2px rgba(3,25,61,0.25), 0 8px 20px -10px rgba(3,25,61,0.55)",
-        glow: "0 0 0 1px rgba(122,176,240,0.35), 0 0 24px -4px rgba(122,176,240,0.55)",
+        card: "0 6px 24px -10px rgba(43, 29, 20, 0.16)",
+        cardHover: "0 18px 36px -14px rgba(43, 29, 20, 0.30)",
+        soft: "inset 0 1px 0 rgba(255,255,255,0.7), 0 1px 2px rgba(43,29,20,0.12), 0 6px 16px -8px rgba(43,29,20,0.30)",
+        glow: "0 0 0 1px rgba(255,184,102,0.35), 0 0 26px -4px rgba(255,170,80,0.55)",
       },
-      // Esquinas más firmes que antes: ALPHA es geométrico y angular.
+      // Esquinas suaves y redondeadas: amigable, como los muebles y la cerámica.
       borderRadius: {
-        xl: "0.625rem",
-        "2xl": "0.875rem",
-        "3xl": "1.25rem",
+        xl: "0.875rem",
+        "2xl": "1.25rem",
+        "3xl": "1.75rem",
       },
       keyframes: {
         "fade-in": {

@@ -39,17 +39,17 @@ export default function CategoryDeals({
           <li key={b.slug}>
             <Link
               href={`/categoria/${b.slug}`}
-              className="surface-alpha group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-cardHover"
+              className="surface-wood group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-cardHover"
             >
-              {/* Línea de luz diagonal en la esquina, como en el logo */}
-              <span aria-hidden className="alpha-blade !w-[420px]" style={{ left: "100%", top: "0%" }} />
+              {/* Luz cálida desde arriba, como un estante iluminado */}
+              <span aria-hidden className="led-cove !h-20" />
               <span className="eyebrow flex items-center gap-2 text-[10px] text-brand-200">
                 {theme && <span className="season-dot" aria-hidden />}
                 {LABEL[t]}
               </span>
-              <span className="mt-3 text-2xl font-extrabold leading-tight">
-                Hasta <span className="text-steel">-{b.discount}%</span>
-                <span className="block text-base font-semibold text-brand-100">en {b.name}</span>
+              <span className="font-display mt-3 text-2xl font-semibold leading-tight">
+                Hasta <span className="text-honey italic">-{b.discount}%</span>
+                <span className="block font-sans text-base font-medium not-italic text-brand-100">en {b.name}</span>
               </span>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-200 group-hover:text-white">
                 {b.count} {b.count === 1 ? "producto" : "productos"} en oferta

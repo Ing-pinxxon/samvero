@@ -23,7 +23,7 @@ export default function CountdownRibbon({ campaign }: { campaign: Campaign }) {
     <div
       className={clsx(
         "countdown-ribbon relative overflow-hidden border-b border-white/[0.06] text-white",
-        bf ? "bg-black" : "bg-gradient-to-r from-navy-950 via-navy-800 to-navy-950"
+        bf ? "bg-black" : "bg-gradient-to-r from-ink-950 via-ink-800 to-ink-950"
       )}
     >
       <div className="container-page flex flex-wrap items-center justify-center gap-x-4 gap-y-2 py-2.5 sm:justify-between">

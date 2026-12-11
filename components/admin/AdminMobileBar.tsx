@@ -26,7 +26,7 @@ export default function AdminMobileBar() {
   };
 
   return (
-    <div className="sticky top-0 z-30 border-b border-navy/10 bg-navy-950 text-white lg:hidden">
+    <div className="sticky top-0 z-30 border-b border-ink/10 bg-ink-950 text-white lg:hidden">
       <div className="flex items-center justify-between px-4 py-3">
         <AlphaLogo className="h-10" sizes="62px" />
         <button
@@ -44,7 +44,7 @@ export default function AdminMobileBar() {
             href={href}
             className={clsx(
               "flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium",
-              isActive(href) ? "bg-steel text-navy shadow-steel" : "bg-white/10 text-white/80"
+              isActive(href) ? "chip-ceramic text-ink shadow-soft" : "bg-white/10 text-white/80"
             )}
           >
             <Icon className="h-4 w-4" /> {label}

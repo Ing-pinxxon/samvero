@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Zap } from "lucide-react";
-import AlphaBackdrop from "../brand/AlphaBackdrop";
+import WoodBackdrop from "../brand/WoodBackdrop";
 import Countdown from "./Countdown";
 import type { Campaign } from "@/lib/season";
 
 /**
- * Franja de Black Friday sobre el tema navideño: negro, acero y luz
- * eléctrica. El "hasta -X%" es el mayor descuento real de la tienda; si no hay
+ * Franja de Black Friday sobre el tema navideño: nogal casi negro, miel y
+ * luz cálida. El "hasta -X%" es el mayor descuento real de la tienda; si no hay
  * descuentos cargados no se muestra porcentaje.
  */
 export default function BlackFridayBanner({
@@ -19,7 +19,7 @@ export default function BlackFridayBanner({
   return (
     <section className="container-page pt-10">
       <div className="bf-panel relative isolate overflow-hidden rounded-3xl px-6 py-8 text-white sm:px-10 sm:py-10">
-        <AlphaBackdrop variant="band" />
+        <WoodBackdrop variant="band" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="eyebrow flex items-center gap-2 text-[11px] text-glow-300">

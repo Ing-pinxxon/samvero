@@ -74,11 +74,11 @@ export default function Countdown({
             variant === "glow"
               ? "season-digit min-w-[3.6rem] border border-brand-200/25 bg-white/[0.05] px-2 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
               : "min-w-[2.6rem] px-1.5 py-1",
-            variant === "light" && "border border-navy/10 bg-white text-navy",
-            variant === "dark" && "bg-navy text-white"
+            variant === "light" && "border border-ink/10 bg-white text-ink",
+            variant === "dark" && "bg-ink text-white"
           )}
         >
-          <span className={clsx("font-extrabold", variant === "glow" ? "text-steel text-2xl" : "text-base")}>
+          <span className={clsx("font-extrabold", variant === "glow" ? "text-honey text-2xl" : "text-base")}>
             {value === undefined ? "--" : two(value)}
           </span>
           <span className={clsx("mt-1 text-[9px] font-semibold uppercase tracking-widest", variant === "glow" ? "text-brand-300" : "opacity-60")}>

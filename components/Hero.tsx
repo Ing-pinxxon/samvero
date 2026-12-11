@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Truck, ShieldCheck } from "lucide-react";
 import ProductImage from "./ProductImage";
-import AlphaBackdrop from "./brand/AlphaBackdrop";
+import WoodBackdrop from "./brand/WoodBackdrop";
 
 export default function Hero() {
   return (
-    <section className="surface-alpha relative overflow-hidden">
-      <AlphaBackdrop />
-      <div className="container-page relative grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+    <section className="surface-wood relative overflow-hidden">
+      <WoodBackdrop />
+      <div className="container-page relative grid items-center gap-12 pb-20 pt-16 lg:grid-cols-2 lg:pb-28 lg:pt-24">
         <div className="animate-fade-in">
           <p className="eyebrow flex items-center gap-3 text-brand-200">
             <span className="alpha-bars" aria-hidden>
@@ -17,8 +17,8 @@ export default function Hero() {
             </span>
             Tecnología · Hogar · Innovación
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-            Innovación para <span className="text-steel">tu día a día</span>.
+          <h1 className="mt-5 text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+            Innovación para <span className="text-honey italic">tu día a día</span>.
           </h1>
           <p className="mt-5 max-w-lg text-lg text-brand-100/80">
             Todo lo que necesitas, en un solo lugar. Descubre productos
@@ -44,7 +44,7 @@ export default function Hero() {
         </div>
 
         <div className="relative animate-fade-in">
-          <div className="frame-steel relative mx-auto aspect-[4/3] w-full max-w-lg">
+          <div className="frame-warm relative mx-auto aspect-[4/3] w-full max-w-lg">
             <ProductImage
               src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=80"
               alt="Productos ALPHA"
@@ -53,9 +53,11 @@ export default function Hero() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            {/* Velo azul suave para que la foto se funda con la marca */}
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/40 via-transparent to-transparent" />
+            {/* Velo cálido suave para que la foto se funda con la madera */}
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/35 via-transparent to-glow/10" />
           </div>
+          {/* Estante flotante con luz debajo: firma de la marca */}
+          <div aria-hidden className="wood-shelf mx-auto mt-8 w-[86%] max-w-[30rem]" />
         </div>
       </div>
     </section>

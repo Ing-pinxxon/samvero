@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, Mail, Loader2 } from "lucide-react";
 import AlphaLogo from "@/components/brand/AlphaLogo";
-import AlphaBackdrop from "@/components/brand/AlphaBackdrop";
+import WoodBackdrop from "@/components/brand/WoodBackdrop";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -38,21 +38,21 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="surface-alpha relative flex min-h-screen items-center justify-center overflow-hidden px-4">
-      <AlphaBackdrop />
+    <div className="surface-wood relative flex min-h-screen items-center justify-center overflow-hidden px-4">
+      <WoodBackdrop sconce={false} />
       <div className="w-full max-w-sm">
         <div className="mb-6 flex justify-center">
           <AlphaLogo priority className="h-28" sizes="180px" />
         </div>
         <div className="rounded-2xl bg-white p-7 shadow-2xl">
-          <h1 className="text-xl font-bold text-navy">Panel de administración</h1>
+          <h1 className="text-xl font-semibold text-ink">Panel de administración</h1>
           <p className="mt-1 text-sm text-slatebrand">
             Ingresa con tus credenciales de administrador.
           </p>
 
           <form onSubmit={onSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-navy">
+              <label className="mb-1.5 block text-sm font-medium text-ink">
                 Correo
               </label>
               <div className="relative">
@@ -63,13 +63,13 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@tutienda.co"
-                  className="w-full rounded-xl border border-navy/10 bg-light py-2.5 pl-10 pr-3 text-sm outline-none focus:border-brand focus:bg-white"
+                  className="w-full rounded-xl border border-ink/10 bg-light py-2.5 pl-10 pr-3 text-sm outline-none focus:border-brand focus:bg-white"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-navy">
+              <label className="mb-1.5 block text-sm font-medium text-ink">
                 Contraseña
               </label>
               <div className="relative">
@@ -80,7 +80,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-navy/10 bg-light py-2.5 pl-10 pr-3 text-sm outline-none focus:border-brand focus:bg-white"
+                  className="w-full rounded-xl border border-ink/10 bg-light py-2.5 pl-10 pr-3 text-sm outline-none focus:border-brand focus:bg-white"
                 />
               </div>
             </div>

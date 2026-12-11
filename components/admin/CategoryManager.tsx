@@ -49,7 +49,7 @@ export default function CategoryManager({
 
   const isEdit = Boolean(form.id);
   const inputClass =
-    "w-full rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand";
+    "w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand";
 
   const startEdit = (c: Category) =>
     setForm({
@@ -127,7 +127,7 @@ export default function CategoryManager({
       {/* Lista */}
       <div className="space-y-3">
         {categories.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-navy/15 bg-white p-8 text-center text-sm text-slatebrand">
+          <div className="rounded-2xl border border-dashed border-ink/15 bg-white p-8 text-center text-sm text-slatebrand">
             No hay categorías todavía. Crea la primera con el formulario.
           </div>
         )}
@@ -136,7 +136,7 @@ export default function CategoryManager({
           return (
             <div
               key={c.id}
-              className="flex items-center gap-4 rounded-2xl border border-navy/5 bg-white p-4 shadow-card"
+              className="flex items-center gap-4 rounded-2xl border border-ink/5 bg-white p-4 shadow-card"
             >
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-light">
                 {c.imageUrl ? (
@@ -154,7 +154,7 @@ export default function CategoryManager({
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-navy">{c.name}</p>
+                <p className="font-semibold text-ink">{c.name}</p>
                 <p className="truncate text-xs text-slatebrand">
                   {c.tagline || `/${c.slug}`}
                 </p>
@@ -166,14 +166,14 @@ export default function CategoryManager({
                 <button
                   onClick={() => startEdit(c)}
                   aria-label="Editar"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-navy hover:bg-light hover:text-brand"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-light hover:text-brand"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => remove(c)}
                   aria-label="Eliminar"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-navy hover:bg-brand/10 hover:text-brand"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-brand/10 hover:text-brand"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -186,10 +186,10 @@ export default function CategoryManager({
       {/* Formulario */}
       <form
         onSubmit={save}
-        className="h-fit space-y-4 rounded-2xl border border-navy/5 bg-white p-6 shadow-card lg:sticky lg:top-8"
+        className="h-fit space-y-4 rounded-2xl border border-ink/5 bg-white p-6 shadow-card lg:sticky lg:top-8"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-bold text-navy">
+          <h2 className="font-semibold text-ink">
             {isEdit ? "Editar categoría" : "Nueva categoría"}
           </h2>
           {isEdit && (
@@ -204,7 +204,7 @@ export default function CategoryManager({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-navy">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Nombre *
           </label>
           <input
@@ -215,7 +215,7 @@ export default function CategoryManager({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-navy">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Eslogan
           </label>
           <input
@@ -226,7 +226,7 @@ export default function CategoryManager({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-navy">Ícono</label>
+          <label className="mb-1.5 block text-sm font-medium text-ink">Ícono</label>
           <select
             className={inputClass}
             value={form.iconKey}
@@ -240,12 +240,12 @@ export default function CategoryManager({
           </select>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-navy">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Imagen
           </label>
 
           {form.imageUrl && (
-            <div className="group relative mb-2 aspect-video w-full overflow-hidden rounded-xl border border-navy/10 bg-light">
+            <div className="group relative mb-2 aspect-video w-full overflow-hidden rounded-xl border border-ink/10 bg-light">
               <ProductImage
                 src={form.imageUrl}
                 alt="Imagen de la categoría"
@@ -257,7 +257,7 @@ export default function CategoryManager({
                 type="button"
                 onClick={() => setForm({ ...form, imageUrl: "" })}
                 aria-label="Quitar imagen"
-                className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-navy/70 text-white opacity-0 transition-opacity group-hover:opacity-100"
+                className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-ink/70 text-white opacity-0 transition-opacity group-hover:opacity-100"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -295,7 +295,7 @@ export default function CategoryManager({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-navy">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Orden
           </label>
           <input

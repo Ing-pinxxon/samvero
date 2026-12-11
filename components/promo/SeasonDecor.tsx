@@ -2,8 +2,8 @@ import { clsx } from "clsx";
 import type { CSSProperties } from "react";
 
 /**
- * Detalles de temporada en clave ALPHA: líneas finas y puntos de luz, nada de
- * caricaturas. Todo es decorativo (aria-hidden) y las animaciones viven en
+ * Detalles de temporada en clave ALPHA "hogar": luces cálidas como las de una
+ * sala decorada, nada de caricaturas. Todo es decorativo (aria-hidden) y las animaciones viven en
  * app/seasons.css, dentro de prefers-reduced-motion: no-preference.
  */
 
@@ -28,7 +28,7 @@ const STRANDS: [Pt, Pt, Pt][] = [
 ];
 const DOTS = STRANDS.flatMap((s) => quad(s[0], s[1], s[2], 16));
 
-/** Alumbrado navideño: un hilo fino con puntos de luz cálida que titilan. */
+/** Alumbrado navideño: un hilo con bombillos cálidos (y algunos rojos y verdes) que titilan. */
 export function StringLights({ className }: { className?: string }) {
   return (
     <svg
@@ -42,7 +42,7 @@ export function StringLights({ className }: { className?: string }) {
           key={i}
           d={`M${a[0]} ${a[1]} Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`}
           fill="none"
-          stroke="rgba(201,209,220,0.35)"
+          stroke="rgba(40,26,16,0.75)"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
         />
@@ -52,8 +52,8 @@ export function StringLights({ className }: { className?: string }) {
           key={i}
           cx={x}
           cy={y + 3}
-          r={2.6}
-          className="season-light"
+          r={3.2}
+          className={clsx("season-light", i % 5 === 2 && "season-light--red", i % 7 === 4 && "season-light--green")}
           style={{ "--d": `${(i * 0.37) % 3}s` } as CSSProperties}
         />
       ))}
@@ -61,20 +61,20 @@ export function StringLights({ className }: { className?: string }) {
   );
 }
 
-/** Destello de cuatro puntas (estrella), en luz cálida y acero. */
+/** Destello de cuatro puntas (estrella), en luz cálida. */
 export function StarGlint({ className }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 200 200" className={clsx("season-star pointer-events-none", className)}>
       <defs>
         <radialGradient id="glint-core" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-          <stop offset="35%" stopColor="#EBD9A8" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#EBD9A8" stopOpacity="0" />
+          <stop offset="35%" stopColor="#FFD9A3" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#FFD9A3" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="glint-ray" x1="0" x2="1">
-          <stop offset="0%" stopColor="#EBD9A8" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FFD9A3" stopOpacity="0" />
           <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#EBD9A8" stopOpacity="0" />
+          <stop offset="100%" stopColor="#FFD9A3" stopOpacity="0" />
         </linearGradient>
       </defs>
       <circle cx="100" cy="100" r="46" fill="url(#glint-core)" />
@@ -86,7 +86,7 @@ export function StarGlint({ className }: { className?: string }) {
   );
 }
 
-/** Luna de Halloween: halo ámbar y un aro fino, sin figuras. */
+/** Luna de Halloween: luna llena cálida con halo de brasa, sin figuras. */
 export function MoonHalo({ className }: { className?: string }) {
   return (
     <div aria-hidden className={clsx("season-moon pointer-events-none", className)}>

@@ -28,7 +28,7 @@ export default async function StoreLayout({
 
   return (
     // data-season y data-campaign cambian la luz de temporada (app/seasons.css):
-    // ámbar en Halloween, cálida en Navidad, eléctrica en Black Friday.
+    // brasa en Halloween, cálida en Navidad, miel en Black Friday.
     <div
       className="relative isolate flex min-h-screen flex-col"
       data-season={season.theme ?? undefined}

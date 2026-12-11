@@ -19,7 +19,7 @@ export default async function NuevoProductoPage() {
       >
         <ArrowLeft className="h-4 w-4" /> Volver a productos
       </Link>
-      <h1 className="mb-6 text-2xl font-bold text-navy">Nuevo producto</h1>
+      <h1 className="mb-6 text-2xl font-semibold text-ink">Nuevo producto</h1>
       <ProductForm categories={categories} />
     </div>
   );

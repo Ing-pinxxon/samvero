@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Instagram, MapPin, MessageCircle } from "lucide-react";
 import AlphaLogo from "./brand/AlphaLogo";
-import AlphaBackdrop from "./brand/AlphaBackdrop";
+import WoodBackdrop from "./brand/WoodBackdrop";
 import SelloPinzon from "./SelloPinzon";
 import { siteConfig } from "@/lib/seo";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
@@ -14,8 +14,8 @@ const socials = [
 
 /** Luz de la temporada en la línea superior del pie. */
 const SEASON_RULE = {
-  halloween: "from-transparent via-ember/80 to-transparent",
-  navidad: "from-transparent via-champagne/80 to-transparent",
+  halloween: "from-transparent via-ember/90 to-transparent",
+  navidad: "from-transparent via-glow-300/90 to-transparent",
 };
 
 export default function Footer({
@@ -28,17 +28,17 @@ export default function Footer({
   const whatsappUrl = buildWhatsappUrl("¡Hola ALPHA! 👋 Quiero más información.");
 
   return (
-    <footer className="surface-alpha relative mt-20 overflow-hidden">
-      <AlphaBackdrop variant="band" />
+    <footer className="surface-wood relative mt-20 overflow-hidden">
+      <WoodBackdrop variant="band" />
       {theme ? (
         <div aria-hidden className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${SEASON_RULE[theme]}`} />
       ) : (
-        <div aria-hidden className="alpha-rule absolute inset-x-0 top-0" />
+        <div aria-hidden className="led-strip absolute inset-x-0 top-0" />
       )}
 
       <div className="container-page relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <AlphaLogo className="h-24" sizes="150px" />
+          <AlphaLogo className="h-24" sizes="140px" />
           <p className="mt-5 max-w-xs text-sm text-brand-200">
             Todo lo que necesitas, en un solo lugar. Tecnología · Hogar · Innovación.
           </p>
@@ -50,7 +50,7 @@ export default function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white transition hover:border-brand-200/50 hover:shadow-glow"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 bg-white/[0.06] text-cream transition hover:border-glow-300/60 hover:shadow-glow"
               >
                 <Icon className="h-5 w-5" />
               </a>
@@ -125,7 +125,7 @@ export default function Footer({
       <div className="relative border-t border-white/[0.08]">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-brand-300 sm:flex-row">
           <p>© {new Date().getFullYear()} ALPHA. Todos los derechos reservados.</p>
-          <SelloPinzon site="alpha" className="[--sello-color:#fff] [--sello-color-hover:#C9D1DC]" />
+          <SelloPinzon site="alpha" className="[--sello-color:#F4ECE1] [--sello-color-hover:#FFD9A3]" />
         </div>
       </div>
     </footer>

@@ -22,7 +22,7 @@ const navidadSlogans = [
 
 const ITEMS = { halloween: halloweenSlogans, navidad: navidadSlogans };
 
-/** Separador: las tres franjas inclinadas del logo, en acero. */
+/** Separador: las tres franjas inclinadas del logo, en miel. */
 function Bars() {
   return (
     <span className="alpha-bars" aria-hidden>
@@ -36,14 +36,14 @@ function Bars() {
 export default function SloganStrip({ theme = null }: { theme?: "halloween" | "navidad" | null }) {
   const items = theme ? ITEMS[theme] : slogans;
   return (
-    <section className="slogan-strip relative bg-navy-950 py-5 text-white">
-      <div aria-hidden className="alpha-rule absolute inset-x-0 top-0" />
+    <section className="slogan-strip surface-wood surface-wood--deep relative overflow-hidden py-5 text-white">
+      <div aria-hidden className="led-strip absolute inset-x-0 top-0" />
       <div className="flex gap-12 overflow-hidden">
         <div className="flex shrink-0 animate-[marquee_34s_linear_infinite] items-center gap-12 motion-reduce:animate-none">
           {[...items, ...items].map((s, i) => (
             <span
               key={i}
-              className="flex shrink-0 items-center gap-12 text-sm font-medium tracking-wide text-brand-100"
+              className="font-display flex shrink-0 items-center gap-12 text-base italic tracking-wide text-brand-100"
             >
               {s}
               <Bars />
@@ -51,7 +51,7 @@ export default function SloganStrip({ theme = null }: { theme?: "halloween" | "n
           ))}
         </div>
       </div>
-      <div aria-hidden className="alpha-rule absolute inset-x-0 bottom-0" />
+      <div aria-hidden className="led-strip absolute inset-x-0 bottom-0" />
       <style>{`
         @keyframes marquee {
           0% { transform: translateX(0); }

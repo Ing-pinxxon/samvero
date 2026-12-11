@@ -32,8 +32,8 @@ export default function ProductBuyBox({ product }: { product: CartProductInput }
 
   if (soldOut) {
     return (
-      <div className="rounded-2xl border border-navy/10 bg-light p-5">
-        <p className="font-semibold text-navy">Producto agotado</p>
+      <div className="rounded-2xl border border-ink/10 bg-light p-5">
+        <p className="font-semibold text-ink">Producto agotado</p>
         <p className="mt-1 text-sm text-slatebrand">
           Escríbenos por WhatsApp para consultar disponibilidad.
         </p>
@@ -52,12 +52,12 @@ export default function ProductBuyBox({ product }: { product: CartProductInput }
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-4">
-        <span className="text-sm font-medium text-navy">Cantidad</span>
-        <div className="inline-flex items-center rounded-xl border border-navy/10">
+        <span className="text-sm font-medium text-ink">Cantidad</span>
+        <div className="inline-flex items-center rounded-xl border border-ink/10">
           <button
             onClick={() => changeQty(-1)}
             aria-label="Restar"
-            className="inline-flex h-10 w-10 items-center justify-center text-navy hover:text-brand"
+            className="inline-flex h-10 w-10 items-center justify-center text-ink hover:text-brand"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -65,7 +65,7 @@ export default function ProductBuyBox({ product }: { product: CartProductInput }
           <button
             onClick={() => changeQty(1)}
             aria-label="Sumar"
-            className="inline-flex h-10 w-10 items-center justify-center text-navy hover:text-brand"
+            className="inline-flex h-10 w-10 items-center justify-center text-ink hover:text-brand"
           >
             <Plus className="h-4 w-4" />
           </button>
