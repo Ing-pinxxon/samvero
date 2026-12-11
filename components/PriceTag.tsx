@@ -22,8 +22,8 @@ export default function PriceTag({
       <span
         className={clsx(
           "font-bold",
-          // Estilo Temu: el precio rebajado va en naranja y en grande.
-          onSale ? "text-brand" : "text-navy",
+          // El precio va siempre en azul ALPHA; rebajado, más grande y con insignia de acero.
+          "text-navy",
           size === "lg" ? (onSale ? "text-4xl font-extrabold" : "text-3xl") : "text-lg"
         )}
       >
@@ -44,7 +44,7 @@ export default function PriceTag({
               Ahorras {formatCop(compareAtPriceCop - priceCop)} (-{discount}%)
             </span>
           ) : (
-            <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">
+            <span className="badge-steel">
               -{discount}%
             </span>
           )}

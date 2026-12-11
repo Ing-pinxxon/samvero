@@ -46,7 +46,7 @@ export default function AddToCartButton({
         disabled={soldOut}
         aria-label={`Agregar ${product.name} al carrito`}
         className={clsx(
-          "inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50",
+          "inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-white transition hover:bg-navy-800 hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
       >

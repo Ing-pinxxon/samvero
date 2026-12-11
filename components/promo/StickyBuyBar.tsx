@@ -20,17 +20,17 @@ export default function StickyBuyBar({
   const addItem = useCart((s) => s.addItem);
   const soldOut = product.maxStock <= 0;
   const consultUrl = buildWhatsappUrl(
-    `¡Hola SAMVERO! 👋 Quiero más información sobre *${product.name}* (${formatCop(product.priceCop)}).`
+    `¡Hola ALPHA! 👋 Quiero más información sobre *${product.name}* (${formatCop(product.priceCop)}).`
   );
   const onSale = compareAtPriceCop !== null && compareAtPriceCop > product.priceCop;
 
   return (
-    <div className="sticky-buy-bar fixed inset-x-0 bottom-0 z-30 border-t border-navy/10 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(13,27,42,0.25)] backdrop-blur lg:hidden">
+    <div className="sticky-buy-bar fixed inset-x-0 bottom-0 z-30 border-t border-navy/10 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(3,25,61,0.3)] backdrop-blur lg:hidden">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] text-slatebrand">{soldOut ? "Agotado" : "Precio"}</p>
           <p className="truncate font-extrabold text-navy">
-            <span className={onSale ? "text-brand" : undefined}>{formatCop(product.priceCop)}</span>
+            <span>{formatCop(product.priceCop)}</span>
             {onSale && (
               <span className="ml-1.5 text-xs font-medium text-slatebrand line-through">
                 {formatCop(compareAtPriceCop)}

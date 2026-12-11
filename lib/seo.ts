@@ -2,10 +2,10 @@
  * URL base del sitio, en orden de prioridad:
  * 1. NEXT_PUBLIC_SITE_URL — la que defines tú (dominio propio en producción).
  * 2. VERCEL_PROJECT_PRODUCTION_URL — la URL de producción que Vercel provee
- *    automáticamente (ej. "samvero.vercel.app"), útil mientras no haya dominio.
+ *    automáticamente (ej. "tu-proyecto.vercel.app"), útil mientras no haya dominio.
  * 3. localhost para desarrollo.
  *
- * Antes había un dominio fijo ("samvero.co") como respaldo: si ese dominio no
+ * Antes había un dominio fijo como respaldo: si ese dominio no
  * existía, Google recibía canonicals y un sitemap apuntando a un sitio muerto y
  * no indexaba. siteConfig solo se usa en componentes de servidor (layout,
  * sitemap, robots, metadata y JSON-LD), por eso es seguro leer variables que
@@ -22,21 +22,18 @@ function resolveSiteUrl(): string {
 const rawUrl = resolveSiteUrl();
 
 export const siteConfig = {
-  name: "SAMVERO",
+  name: "ALPHA",
   url: rawUrl.replace(/\/$/, ""),
   slogan: "Todo lo que necesitas, en un solo lugar.",
   description:
-    "Tienda online SAMVERO: tecnología, hogar, iluminación, organización y regalos. Envíos a todo Colombia, compra segura y productos garantizados.",
+    "Tienda online ALPHA: tecnología, hogar, iluminación, organización y regalos. Envíos a todo Colombia, compra segura y productos garantizados.",
   locale: "es_CO",
   country: "CO",
   currency: "COP",
-  email: "hola@samvero.co",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
+  /** Redes activas de la marca. Agrega aquí las nuevas cuando existan. */
   social: {
-    instagram: "https://instagram.com/samvero.co",
-    facebook: "https://facebook.com/samveroco",
-    tiktok: "https://tiktok.com/@samvero.co",
-    youtube: "https://youtube.com/@samveroco",
+    instagram: { handle: "@alphaa.col", url: "https://instagram.com/alphaa.col" },
   },
 };
 
@@ -85,12 +82,11 @@ export function organizationJsonLd() {
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-    logo: absoluteUrl("/icon.svg"),
-    image: absoluteUrl("/icon.svg"),
-    email: siteConfig.email,
+    logo: absoluteUrl("/brand/icon-512.png"),
+    image: absoluteUrl("/opengraph-image.jpg"),
     slogan: siteConfig.slogan,
     areaServed: { "@type": "Country", name: "Colombia" },
-    sameAs: Object.values(siteConfig.social),
+    sameAs: Object.values(siteConfig.social).map((s) => s.url),
   };
 }
 

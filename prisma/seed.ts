@@ -276,7 +276,7 @@ const products: SeedProduct[] = [
     name: "Caja de Regalo Sorpresa Premium",
     slug: "caja-de-regalo-sorpresa-premium",
     description:
-      "Una selección especial de productos SAMVERO en una presentación elegante. El detalle perfecto para sorprender.",
+      "Una selección especial de productos ALPHA en una presentación elegante. El detalle perfecto para sorprender.",
     priceCop: 149900,
     compareAtPriceCop: 199900,
     stock: 15,
@@ -298,7 +298,7 @@ const products: SeedProduct[] = [
 ];
 
 async function main() {
-  console.log("🌱 Sembrando base de datos SAMVERO...");
+  console.log("🌱 Sembrando base de datos ALPHA...");
 
   // Categorías (upsert por slug)
   const categoryIdBySlug = new Map<string, number>();

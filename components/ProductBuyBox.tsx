@@ -25,7 +25,7 @@ export default function ProductBuyBox({ product }: { product: CartProductInput }
   };
 
   const consultUrl = buildWhatsappUrl(
-    `¡Hola SAMVERO! 👋 Quiero más información sobre *${product.name}* (${formatCop(
+    `¡Hola ALPHA! 👋 Quiero más información sobre *${product.name}* (${formatCop(
       product.priceCop
     )}).`
   );

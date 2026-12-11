@@ -8,7 +8,7 @@ import Countdown from "@/components/promo/Countdown";
 export const metadata: Metadata = {
   title: "Ofertas y descuentos",
   description:
-    "Aprovecha los mejores descuentos en SAMVERO. Ofertas especiales en tecnología, hogar e iluminación con envíos a todo Colombia.",
+    "Aprovecha los mejores descuentos en ALPHA. Ofertas especiales en tecnología, hogar e iluminación con envíos a todo Colombia.",
   alternates: { canonical: "/ofertas" },
 };
 
@@ -24,12 +24,12 @@ export default async function OfertasPage() {
     <div className="container-page py-10">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-brand-100 shadow-glow">
             <Tag className="h-6 w-6" />
           </span>
           <div>
             <h1 className="text-3xl font-bold text-navy">
-              {season.campaign ? `Ofertas de ${season.campaign.name} ${season.campaign.emoji}` : "Ofertas"}
+              {season.campaign ? `Ofertas de ${season.campaign.name}` : "Ofertas"}
             </h1>
             <p className="text-slatebrand">
               {season.campaign

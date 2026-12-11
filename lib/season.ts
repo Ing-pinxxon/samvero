@@ -21,7 +21,6 @@ export type Campaign = {
   id: "halloween" | "navidad" | "blackfriday";
   /** Nombre visible: "Halloween", "Navidad", "Black Friday". */
   name: string;
-  emoji: string;
   /** Cierre en ISO 8601. */
   endsAt: string;
   /** Cierre en palabras: "31 de diciembre". */
@@ -77,9 +76,9 @@ function colombiaToday(now: Date) {
 function campaign(id: Campaign["id"], end: Date): Campaign {
   const local = colombiaToday(end);
   const meta = {
-    halloween: { name: "Halloween", emoji: "🎃" },
-    navidad: { name: "Navidad", emoji: "🎄" },
-    blackfriday: { name: "Black Friday", emoji: "⚡" },
+    halloween: { name: "Halloween" },
+    navidad: { name: "Navidad" },
+    blackfriday: { name: "Black Friday" },
   }[id];
   return { id, ...meta, endsAt: end.toISOString(), endsLabel: `${local.d} de ${MONTHS[local.m - 1]}` };
 }
@@ -132,13 +131,13 @@ export function getSeason(now: Date = new Date()): Season {
   }
 
   const messages: string[] = [];
-  if (moment?.kind === "velitas") messages.push("🕯️ ¡Feliz noche de velitas!");
+  if (moment?.kind === "velitas") messages.push("¡Feliz noche de velitas!");
   if (moment?.kind === "novena")
-    messages.push(moment.day === 9 ? "⭐ Hoy es Nochebuena: último día de novena" : `🙏 Novena de aguinaldos: hoy es el día ${moment.day}`);
-  if (moment?.kind === "navidad") messages.push("🎁 ¡Feliz Navidad de parte de SAMVERO!");
-  if (moment?.kind === "anoviejo") messages.push("🎆 ¡Feliz Año Viejo! Hoy es el último día de ofertas");
-  if (moment?.kind === "anonuevo") messages.push(`🎉 ¡Feliz ${moment.year}! Gracias por comprar en SAMVERO`);
-  if (active) messages.push(`${active.emoji} Ofertas de ${active.name} hasta el ${active.endsLabel}`);
+    messages.push(moment.day === 9 ? "Hoy es Nochebuena: último día de novena" : `Novena de aguinaldos: hoy es el día ${moment.day}`);
+  if (moment?.kind === "navidad") messages.push("¡Feliz Navidad de parte de ALPHA!");
+  if (moment?.kind === "anoviejo") messages.push("¡Feliz Año Viejo! Hoy es el último día de ofertas");
+  if (moment?.kind === "anonuevo") messages.push(`¡Feliz ${moment.year}! Gracias por comprar en ALPHA`);
+  if (active) messages.push(`Ofertas de ${active.name} hasta el ${active.endsLabel}`);
 
   return { theme, campaign: active, moment, messages, today };
 }

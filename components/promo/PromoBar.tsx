@@ -2,10 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { clsx } from "clsx";
+import { Truck, Lock, MessageCircle, Sparkles, type LucideIcon } from "lucide-react";
+
+type Message = { text: string; icon: LucideIcon; season?: boolean };
 
 /**
- * Barra superior de beneficios al estilo Temu. En pantallas anchas muestra
- * todos los mensajes; en móvil los rota uno a uno.
+ * Barra superior de beneficios. En pantallas anchas muestra todos los
+ * mensajes; en móvil los rota uno a uno. Los de temporada llevan el color de
+ * luz de la temporada (cálida en Navidad, ámbar en Halloween).
  */
 export default function PromoBar({
   seasonMessages,
@@ -17,11 +21,11 @@ export default function PromoBar({
   theme: "halloween" | "navidad" | null;
   campaignId: string | null;
 }) {
-  const messages = [
-    ...seasonMessages,
-    "🚚 Envíos a todo Colombia",
-    "🔒 Compra 100% segura",
-    "💬 Pide fácil por WhatsApp",
+  const messages: Message[] = [
+    ...seasonMessages.map((text) => ({ text, icon: Sparkles, season: true })),
+    { text: "Envíos a todo Colombia", icon: Truck },
+    { text: "Compra 100% segura", icon: Lock },
+    { text: "Pide fácil por WhatsApp", icon: MessageCircle },
   ];
   const [index, setIndex] = useState(0);
 
@@ -30,30 +34,44 @@ export default function PromoBar({
     return () => clearInterval(id);
   }, [messages.length]);
 
+  const bf = campaignId === "blackfriday";
+  const accent = bf
+    ? "text-glow-300"
+    : theme === "navidad"
+      ? "text-champagne"
+      : theme === "halloween"
+        ? "text-ember"
+        : "text-white";
+
+  const item = (m: Message) => {
+    const Icon = m.icon;
+    return (
+      <>
+        <Icon className={clsx("h-3.5 w-3.5 shrink-0", m.season ? accent : "text-brand-300")} aria-hidden />
+        <span className={m.season ? accent : undefined}>{m.text}</span>
+      </>
+    );
+  };
+
+  const current = messages[index] ?? messages[0];
+
   return (
     <div
       className={clsx(
-        "promo-bar text-xs font-semibold",
-        campaignId === "blackfriday" ? "text-[#FFD23F]" : "text-white",
-        campaignId === "blackfriday"
-          ? "bg-black"
-          : theme === "halloween"
-            ? "bg-gradient-to-r from-brand via-brand-600 to-witch"
-            : theme === "navidad"
-              ? "bg-gradient-to-r from-[#B5172A] via-[#D62839] to-[#1E8E4E]"
-              : "bg-navy"
+        "promo-bar border-b border-white/[0.06] text-[11px] font-medium tracking-wide text-brand-200",
+        bf ? "bg-black" : "bg-navy-950"
       )}
     >
       <div className="container-page flex h-9 items-center justify-center">
         {/* Móvil: un mensaje a la vez */}
-        <p key={index} aria-live="off" className="truncate motion-safe:animate-fade-in md:hidden">
-          {messages[index]}
+        <p key={index} aria-live="off" className="flex items-center gap-2 truncate motion-safe:animate-fade-in md:hidden">
+          {item(current)}
         </p>
         {/* Escritorio: todos */}
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {messages.map((m) => (
-            <li key={m} className="whitespace-nowrap">
-              {m}
+            <li key={m.text} className="flex items-center gap-2 whitespace-nowrap">
+              {item(m)}
             </li>
           ))}
         </ul>

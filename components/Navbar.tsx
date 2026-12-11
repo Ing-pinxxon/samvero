@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ShoppingCart, Menu, X } from "lucide-react";
 import { clsx } from "clsx";
-import SamveroLogo from "./SamveroLogo";
+import AlphaLogo from "./brand/AlphaLogo";
 import SearchBox from "./SearchBox";
 import { useCart, selectCount } from "@/lib/cart-store";
 
@@ -29,32 +29,36 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
   useEffect(() => setMobileOpen(false), [pathname]);
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-navy/5 bg-white/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-40 bg-navy-950/95 text-white backdrop-blur">
       <div className="container-page">
-        <div className="flex h-16 items-center gap-4">
-          <Link href="/" aria-label="SAMVERO inicio" className="site-logo relative">
-            <SamveroLogo />
+        <div className="flex h-16 items-center gap-4 lg:h-20">
+          <Link href="/" aria-label="ALPHA inicio" className="site-logo relative shrink-0">
+            <AlphaLogo priority className="h-11 lg:h-14" sizes="(max-width: 1024px) 68px, 88px" />
           </Link>
 
           {/* Buscador (desktop) */}
-          <SearchBox className="ml-2 hidden flex-1 md:block" />
+          <SearchBox tone="dark" className="ml-4 hidden flex-1 md:block" />
 
           {/* Links (desktop) */}
           <nav className="hidden items-center gap-1 lg:flex">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={clsx(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  pathname === l.href
-                    ? "text-brand"
-                    : "text-navy hover:text-brand"
-                )}
-              >
-                {l.label}
-              </Link>
-            ))}
+            {links.map((l) => {
+              const active = pathname === l.href;
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={clsx(
+                    "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    active ? "text-white" : "text-brand-200 hover:text-white"
+                  )}
+                >
+                  {l.label}
+                  {active && (
+                    <span aria-hidden className="alpha-rule absolute inset-x-3 -bottom-0.5" />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Carrito */}
@@ -62,11 +66,11 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
             type="button"
             onClick={openCart}
             aria-label="Abrir carrito"
-            className="relative ml-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-light text-navy transition-colors hover:bg-brand hover:text-white lg:ml-0"
+            className="relative ml-auto inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white transition-colors hover:border-brand-200/50 hover:bg-white/10 lg:ml-0"
           >
             <ShoppingCart className="h-5 w-5" />
             {mounted && count > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-bold text-white">
+              <span className="badge-steel absolute -right-1.5 -top-1.5 h-5 min-w-5 justify-center px-1 text-[11px]">
                 {count}
               </span>
             )}
@@ -77,19 +81,23 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Menú"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-light text-navy lg:hidden"
+            aria-expanded={mobileOpen}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
         {/* Categorías (desktop, segunda fila) */}
-        <nav className="hidden items-center gap-6 border-t border-navy/5 py-2.5 lg:flex">
+        <nav className="hidden items-center gap-7 border-t border-white/[0.07] py-2.5 lg:flex">
           {categories.map((c) => (
             <Link
               key={c.slug}
               href={`/categoria/${c.slug}`}
-              className="text-sm font-medium text-slatebrand transition-colors hover:text-brand"
+              className={clsx(
+                "text-[13px] font-medium tracking-wide transition-colors",
+                pathname === `/categoria/${c.slug}` ? "text-white" : "text-brand-300 hover:text-white"
+              )}
             >
               {c.name}
             </Link>
@@ -97,11 +105,15 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
         </nav>
       </div>
 
+      {/* Línea de luz bajo el menú: firma de la marca */}
+      <div aria-hidden className="alpha-rule" />
+
       {/* Menú móvil */}
       {mobileOpen && (
-        <div className="border-t border-navy/5 bg-white lg:hidden">
+        <div className="border-b border-white/10 bg-navy-950 lg:hidden">
           <div className="container-page space-y-4 py-4">
             <SearchBox
+              tone="dark"
               placeholder="Buscar productos..."
               onNavigate={() => setMobileOpen(false)}
             />
@@ -110,22 +122,23 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="rounded-lg px-2 py-2.5 text-sm font-medium text-navy hover:bg-light"
+                  className={clsx(
+                    "rounded-lg px-2 py-2.5 text-sm font-medium hover:bg-white/[0.06]",
+                    pathname === l.href ? "text-white" : "text-brand-200"
+                  )}
                 >
                   {l.label}
                 </Link>
               ))}
             </div>
             <div>
-              <p className="px-2 text-xs font-semibold uppercase tracking-wide text-slatebrand">
-                Categorías
-              </p>
+              <p className="eyebrow px-2 text-[10px] text-brand-400">Categorías</p>
               <div className="mt-1 flex flex-col">
                 {categories.map((c) => (
                   <Link
                     key={c.slug}
                     href={`/categoria/${c.slug}`}
-                    className="rounded-lg px-2 py-2.5 text-sm text-navy hover:bg-light"
+                    className="rounded-lg px-2 py-2.5 text-sm text-brand-200 hover:bg-white/[0.06] hover:text-white"
                   >
                     {c.name}
                   </Link>

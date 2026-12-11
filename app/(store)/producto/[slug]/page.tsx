@@ -150,8 +150,8 @@ export default async function ProductoPage({
               size="lg"
             />
             {season.campaign && onSale && (
-              <p className="hw-flicker mt-2 text-sm font-bold text-red-600">
-                {season.campaign.emoji} Precio de {season.campaign.name} hasta el {season.campaign.endsLabel}
+              <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-navy">
+                <span className="season-dot" aria-hidden /> Precio de {season.campaign.name} hasta el {season.campaign.endsLabel}
               </p>
             )}
           </div>

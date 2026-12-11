@@ -6,7 +6,7 @@ const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "573000000000
 /** Construye el mensaje de pedido y devuelve el enlace wa.me listo para abrir. */
 export function buildWhatsappOrderUrl(items: CartItem[], subtotal: number): string {
   const lines: string[] = [];
-  lines.push("¡Hola SAMVERO! 👋 Quiero hacer este pedido:");
+  lines.push("¡Hola ALPHA! 👋 Quiero hacer este pedido:");
   lines.push("");
 
   items.forEach((item, index) => {
