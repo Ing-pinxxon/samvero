@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import "./sello.css";
 import "./seasons.css";
+import "./navidad.css";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteConfig, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 

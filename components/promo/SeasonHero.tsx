@@ -4,10 +4,21 @@ import { clsx } from "clsx";
 import ProductImage from "../ProductImage";
 import AlphaBackdrop from "../brand/AlphaBackdrop";
 import Countdown from "./Countdown";
-import { MoonHalo, StarGlint, StringLights } from "./SeasonDecor";
+import { MoonHalo, StarGlint } from "./SeasonDecor";
+import LedGarland from "../navidad/LedGarland";
+import LightsControl from "../navidad/LightsControl";
+import { Baubles, GiftBow, Snowfall, type BaubleSpec } from "../navidad/Decor";
 import { formatCop } from "@/lib/format";
 import { primaryImage, type ProductWithRelations } from "@/lib/data";
 import { LOW_STOCK_THRESHOLD, type Season } from "@/lib/season";
+
+// Esferas colgando sobre la portada navideña (posiciones fijas).
+const HERO_BAUBLES: BaubleSpec[] = [
+  { left: "3%", length: 70, size: 34, tone: "silver", sway: "-1s" },
+  { left: "47.5%", length: 128, size: 46, tone: "red", desktopOnly: true },
+  { left: "53.5%", length: 78, size: 34, tone: "gold", sway: "-2.5s", desktopOnly: true },
+  { left: "96%", length: 84, size: 40, tone: "red", sway: "-1.6s" },
+];
 
 export type HeroSpotlight = { product: ProductWithRelations; discount: number | null } | null;
 
@@ -30,10 +41,11 @@ function momentLabel(season: Season): string | null {
 }
 
 /**
- * Portada de temporada (Halloween, Navidad y Black Friday) con el lenguaje de
- * ALPHA: el azul de la marca, acero y una sola luz de temporada (ámbar en
- * Halloween, cálida en Navidad, eléctrica en Black Friday). Al lado, la oferta
- * real más rebajada de la tienda.
+ * Portada de temporada (Halloween, Navidad y Black Friday) sobre el azul de
+ * ALPHA. En Navidad se viste completa: alumbrado de LED amarillos que se
+ * pueden tocar (y cambiar de ritmo), esferas que se mecen, nieve y la oferta
+ * más rebajada envuelta como regalo en un marco de luces. Halloween conserva
+ * su luz ámbar.
  */
 export default function SeasonHero({
   season,
@@ -62,11 +74,11 @@ export default function SeasonHero({
     </>
   ) : newYear ? (
     <>
-      Feliz <span className="text-steel season-word">Año Nuevo</span>
+      Feliz <span className="text-led">Año Nuevo</span>
     </>
   ) : (
     <>
-      Alumbra tu <span className="text-steel season-word">Navidad</span>
+      Alumbra tu <span className="text-led">Navidad</span>
     </>
   );
 
@@ -104,14 +116,21 @@ export default function SeasonHero({
         <MoonHalo className="absolute -right-24 -top-24 -z-10 h-72 w-72 lg:left-[45%] lg:right-auto lg:-top-2 lg:h-80 lg:w-80" />
       ) : (
         <>
-          <StringLights className="absolute inset-x-0 top-0 -z-10 h-24 w-full sm:h-32" />
+          <Snowfall className="-z-10" />
+          <LedGarland />
+          <Baubles items={HERO_BAUBLES} className="z-[1]" />
         </>
       )}
 
-      <div className="container-page relative grid items-center gap-12 pb-20 pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:pb-24 lg:pt-28">
+      <div
+        className={clsx(
+          "container-page relative grid items-center gap-12 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:pb-24",
+          halloween ? "pt-20 lg:pt-28" : "pt-32 lg:pt-36"
+        )}
+      >
         {!halloween && (
           // Estrella en el espacio libre entre el título y la oferta destacada
-          <StarGlint className="absolute -z-10 hidden h-40 w-40 lg:block lg:left-[44%] lg:top-[16%]" />
+          <StarGlint className="absolute -z-10 hidden h-48 w-48 lg:block lg:left-[31%] lg:top-[22%]" />
         )}
         <div className="animate-fade-in">
           <div className="flex flex-wrap items-center gap-3">
@@ -120,10 +139,16 @@ export default function SeasonHero({
               {eyebrow}
             </p>
             {pill && (
-              <span className="rounded-full border border-champagne/30 bg-champagne/10 px-3 py-1 text-xs font-medium text-champagne">
+              <span
+                className={clsx(
+                  "rounded-full border px-3 py-1 text-xs font-medium",
+                  halloween ? "border-champagne/30 bg-champagne/10 text-champagne" : "border-led/40 bg-led/10 text-led-100"
+                )}
+              >
                 {pill}
               </span>
             )}
+            {!halloween && <LightsControl />}
           </div>
           <h1 className="mt-5 text-5xl font-bold leading-[1.02] sm:text-6xl lg:text-7xl">{title}</h1>
           <p className="mt-5 max-w-lg text-lg text-brand-100/80">{text}</p>
@@ -154,7 +179,17 @@ export default function SeasonHero({
         </div>
 
         <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
-          <Spotlight spotlight={spotlight} label={spotlightLabel(season, spotlight)} />
+          {halloween ? (
+            <Spotlight spotlight={spotlight} label={spotlightLabel(season, spotlight)} />
+          ) : (
+            // En Navidad la oferta va envuelta como regalo: moño y marco de luces
+            <div className="relative pt-7">
+              <GiftBow id="hero" className="absolute left-1/2 top-0 z-20 w-32 -translate-x-1/2 -translate-y-1/4" />
+              <div className="led-marquee">
+                <Spotlight spotlight={spotlight} label={spotlightLabel(season, spotlight)} festive />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -169,10 +204,20 @@ function spotlightLabel(season: Season, spotlight: HeroSpotlight): string {
   return spotlight?.discount ? "El regalo más rebajado" : "Destacado de Navidad";
 }
 
-function Spotlight({ spotlight, label }: { spotlight: HeroSpotlight; label: string }) {
+function Spotlight({
+  spotlight,
+  label,
+  festive = false,
+}: {
+  spotlight: HeroSpotlight;
+  label: string;
+  /** Dentro del marco de luces navideño: sin marco de acero propio. */
+  festive?: boolean;
+}) {
+  const frame = festive ? "relative overflow-hidden rounded-[1.35rem]" : "frame-steel";
   if (!spotlight) {
     return (
-      <div className="frame-steel relative aspect-[4/3]">
+      <div className={clsx(frame, "relative aspect-[4/3]")}>
         <ProductImage
           src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=80"
           alt="Productos ALPHA"
@@ -191,13 +236,13 @@ function Spotlight({ spotlight, label }: { spotlight: HeroSpotlight; label: stri
   return (
     <Link
       href={`/producto/${product.slug}`}
-      className="frame-steel group relative block bg-white text-navy"
+      className={clsx(frame, "group relative block bg-white text-navy")}
     >
       <span className="absolute left-4 top-4 z-10 rounded-md bg-navy-950/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-100 shadow backdrop-blur">
         {label}
       </span>
       {discount && (
-        <span className="badge-steel absolute right-4 top-4 z-10 px-3 py-1.5 text-lg">-{discount}%</span>
+        <span className="discount-badge badge-steel absolute right-4 top-4 z-10 px-3 py-1.5 text-lg">-{discount}%</span>
       )}
       <div className="relative aspect-[4/3] overflow-hidden bg-light">
         <ProductImage

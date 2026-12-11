@@ -4,7 +4,8 @@
    La tienda conserva siempre su estilo (azul, acero, líneas de luz). Cada
    temporada solo cambia el color de la luz:
      - Halloween:    ámbar  (--season-light: #F2A541)
-     - Navidad:      cálida (--season-light: #EBD9A8)
+     - Navidad:      LED amarillo (--season-light: #FFD43B), y además
+                     luces, esferas y nieve (app/navidad.css)
      - Black Friday: eléctrica, sobre negro.
    [data-season] y [data-campaign] los pone el layout de la tienda por fecha.
    Toda animación está dentro de prefers-reduced-motion: no-preference.
@@ -19,8 +20,8 @@
   --season-light-rgb: 242, 165, 65;
 }
 [data-season="navidad"] {
-  --season-light: #ebd9a8;
-  --season-light-rgb: 235, 217, 168;
+  --season-light: #ffd43b;
+  --season-light-rgb: 255, 212, 59;
 }
 [data-campaign="blackfriday"] {
   --season-light: #b9d5fa;

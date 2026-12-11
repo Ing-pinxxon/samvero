@@ -44,6 +44,19 @@ const config: Config = {
         // Acentos de temporada (sobrios, solo para luces y detalles)
         ember: "#F2A541", // Halloween: luz de luna ámbar
         champagne: "#EBD9A8", // Navidad: luz cálida del alumbrado
+        // Navidad llamativa: LED amarillo, rojo navideño y dorado (app/navidad.css)
+        led: {
+          DEFAULT: "#FFD43B",
+          100: "#FFF6C2",
+          300: "#FFE27A",
+          600: "#F2B705",
+        },
+        xmas: {
+          DEFAULT: "#E5383B",
+          700: "#B11E2F",
+          900: "#7A0F1C",
+        },
+        gold: "#FFD166",
       },
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],

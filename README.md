@@ -126,9 +126,22 @@ detalle, nunca un fondo. Títulos en Poppins; etiquetas en mayúsculas espaciada
 (`.eyebrow`), como las letras del logo.
 
 **Temporadas** (`lib/season.ts` + `app/seasons.css` + `components/promo/SeasonHero.tsx`):
-mismas fechas y ofertas de siempre, pero ALPHA no se disfraza: solo cambia el
-color de la luz — ámbar en Halloween, cálida en Navidad (alumbrado fino y un
-destello), eléctrica sobre negro en Black Friday.
+mismas fechas y ofertas de siempre sobre el azul de ALPHA — ámbar en
+Halloween, eléctrica sobre negro en Black Friday.
+
+**Navidad** (15 nov – 6 ene; `app/navidad.css` + `components/navidad/`): la
+tienda se viste completa y las ofertas se notan.
+
+| Pieza | Dónde | Qué hace |
+| --- | --- | --- |
+| Alumbrado LED amarillo | `LedGarland` | Portada, árbol, ofertas y bloque final. Los bombillos se mecen al pasar el cursor y destellan al tocarlos. |
+| Botón "Luces" | `LightsControl` | Cambia el ritmo de todas las luces (titilar, ola, persecución, fijas) y lo recuerda. |
+| Árbol de ofertas | `OfferTree` / `OfferTreeSection` | El triángulo ALPHA hecho árbol de luces; cada esfera es un descuento real. Al tocarla se muestra el producto (con "Agregar al carrito"); la estrella hace destellar el árbol. |
+| Esferas, nieve, moño | `Decor.tsx` | Esferas de acero, rojas y doradas que se mecen; nieve suave; moño de regalo sobre la oferta destacada. |
+| Marco de luces | `.led-marquee` | Oferta destacada y "Ofertas relámpago" con bombillos que corren. |
+| Ofertas llamativas | `.discount-badge`, `.savings-chip`, `.btn-primary` | Descuentos en etiqueta roja con filo dorado, ahorro en rojo y botones de compra en dorado LED. Barra superior roja y tira LED bajo el menú. |
+
+Con movimiento reducido en el dispositivo, las luces quedan fijas y nada se mueve solo.
 
 ## Despliegue
 
